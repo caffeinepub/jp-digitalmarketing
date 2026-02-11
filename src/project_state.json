@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Website deployed on Internet Computer; user wants Google indexing via Search Console and wants a file uploaded to the site.",
+  "architectural_notes": [],
+  "known_issues": [
+    "Cannot upload requested file yet because no actual file attachment/content has been received in chat."
+  ],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-add-support-for-publishing-a-single-user-provided-file-as-a-static-asset-on-the-existing-website-https-fluffy-magenta-esu-draft-caffeine-xyz-by-placing-the-provided-file-into-the-frontend-static-public-directory-and-exposing-it-at-a-stable-shareable-url",
+      "title": "Add support for publishing a single user-provided file as a static asset on the existing website (https://fluffy-magenta-esu-draft.caffeine.xyz), by placing the provided file into the frontend static public directory and exposing it at a stable, shareable URL.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-visible-link-on-the-website-ui-to-access-the-uploaded-file-e-g-in-the-footer-under-quick-links-or-contact-using-clear-english-link-text-and-opening-in-the-same-tab",
+      "title": "Add a visible link on the website UI to access the uploaded file (e.g., in the footer under Quick Links or Contact), using clear English link text and opening in the same tab.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-if-no-file-attachment-content-is-available-at-build-time-add-a-temporary-ui-message-in-the-contact-page-indicating-that-the-requested-file-cannot-be-published-until-the-file-is-provided-and-avoid-adding-a-broken-link",
+      "title": "If no file attachment/content is available at build time, add a temporary UI message in the Contact page indicating that the requested file cannot be published until the file is provided, and avoid adding a broken link.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Guide user through adding site to Google Search Console, verifying ownership, and requesting indexing for faster Google visibility.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Upload a user-provided file to their website (caffeine.xyz draft site) and redeploy.",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Add user-provided file as a publicly accessible static download on the website",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

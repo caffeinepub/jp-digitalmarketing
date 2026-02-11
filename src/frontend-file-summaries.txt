@@ -1,0 +1,22 @@
+{
+  "frontend/src/index.css": "Global styles with warm charcoal + lime accent OKLCH color system for both light and dark modes, plus typography hierarchy for SEO headings (H1-H6).",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with custom fonts (Inter, Outfit), warm charcoal + lime accent palette, custom shadows including glow effects, and fade-in animation.",
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup for Home, Services, About, and Contact pages, wrapped in a Layout component with shared header and footer.",
+  "frontend/src/components/SiteHeader.tsx": "Responsive site header with logo, desktop navigation, mobile sheet menu, and Get Started CTA button.",
+  "frontend/src/components/SiteFooter.tsx": "Site footer with brand info, quick links (including conditional Google verification link), services, contact details, and Caffeine.ai attribution.",
+  "frontend/src/components/Seo.tsx": "SEO head manager component that dynamically sets document title, meta tags (description, author, keywords), canonical URL, Open Graph, and Twitter Card tags for each page.",
+  "frontend/src/components/StructuredData.tsx": "Component that injects JSON-LD structured data (LocalBusiness schema) with business name, author (Jigyasa Panwar), address, and phone number.",
+  "frontend/src/components/ContactForm.tsx": "Reusable contact form component with name, email, and message fields, validation, and explicit \"not yet available\" submission feedback.",
+  "frontend/src/pages/HomePage.tsx": "Home page with hero section, features grid, services preview, and CTA section, including SEO meta tags and structured data.",
+  "frontend/src/pages/ServicesPage.tsx": "Services page showcasing three main services (SEO, Social Media, Analytics) with images and features, plus additional services grid and CTA.",
+  "frontend/src/pages/AboutPage.tsx": "About page with company story, founder profile (Jigyasa Panwar), core values, process methodology, and CTA section.",
+  "frontend/src/pages/ContactPage.tsx": "Contact page with hero section, verification status alert (showing success or unavailable message), contact information cards, form, and location placeholder.",
+  "frontend/index.html": "HTML entry point with baseline meta tags, viewport configuration, and Google Fonts preload for Inter and Outfit font families.",
+  "frontend/src/hooks/useQueries.ts": "Empty placeholder file as the backend has no methods; all website content is static and rendered directly in components.",
+  "frontend/public/downloads/README.md": "Documentation explaining how to publish static files in the downloads directory, including naming conventions and URL format.",
+  "frontend/public/downloads/.gitkeep": "Placeholder file to ensure the downloads directory exists in the repository.",
+  "frontend/public/google97dfc61df8af26fb.html": "Google Search Console verification file placed in the public root for direct access.",
+  "frontend/src/config/publishedDownload.ts": "Configuration file defining the single source of truth for the published Google verification file path and metadata.",
+  "frontend/src/utils/normalizeStaticFilename.ts": "Utility function to normalize filenames into safe, URL-friendly slugs by converting to lowercase and replacing unsafe characters.",
+  "frontend/src/hooks/useStaticAssetAvailable.ts": "React Query hook that checks if a static asset is available by making a HEAD request and caching the result."
+}

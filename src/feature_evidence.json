@@ -1,0 +1,63 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-add-support-for-publishing-a-single-user-provided-file-as-a-static-asset-on-the-existing-website-https-fluffy-magenta-esu-draft-caffeine-xyz-by-placing-the-provided-file-into-the-frontend-static-public-directory-and-exposing-it-at-a-stable-shareable-url",
+      "featureTitle": "Add support for publishing a single user-provided file as a static asset on the existing website (https://fluffy-magenta-esu-draft.caffeine.xyz), by placing the provided file into the frontend static public directory and exposing it at a stable, shareable URL.",
+      "files": [
+        "frontend/public/downloads/.gitkeep",
+        "frontend/public/downloads/README.md",
+        "frontend/src/config/publishedDownload.ts",
+        "frontend/src/utils/normalizeStaticFilename.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-visible-link-on-the-website-ui-to-access-the-uploaded-file-e-g-in-the-footer-under-quick-links-or-contact-using-clear-english-link-text-and-opening-in-the-same-tab",
+      "featureTitle": "Add a visible link on the website UI to access the uploaded file (e.g., in the footer under Quick Links or Contact), using clear English link text and opening in the same tab.",
+      "files": [
+        "frontend/src/components/SiteFooter.tsx",
+        "frontend/src/hooks/useStaticAssetAvailable.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-if-no-file-attachment-content-is-available-at-build-time-add-a-temporary-ui-message-in-the-contact-page-indicating-that-the-requested-file-cannot-be-published-until-the-file-is-provided-and-avoid-adding-a-broken-link",
+      "featureTitle": "If no file attachment/content is available at build time, add a temporary UI message in the Contact page indicating that the requested file cannot be published until the file is provided, and avoid adding a broken link.",
+      "files": [
+        "frontend/src/pages/ContactPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

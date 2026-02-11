@@ -1,0 +1,74 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Publish a single static user-provided download and surface it in the site UI",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Support publishing one user-provided file as a stable, publicly accessible static asset on the same website domain with a safe, shareable URL.",
+      "acceptanceCriteria": [
+        "The file is included in the deployed frontend as a static asset (served directly by the site, not via backend).",
+        "The file is reachable via an HTTPS URL on the same domain after deployment.",
+        "If the provided filename contains spaces or unsafe characters, it is normalized so the final URL is safe to share (while preserving the original file content)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/downloads/README.md",
+          "operation": "create",
+          "description": "Add documentation for publishing the single user-provided file as a static asset, including: (1) where to place it (frontend/public/downloads/), (2) the required normalized filename to ensure a safe URL (e.g., a lowercase, hyphenated name without spaces), and (3) the resulting stable on-site URL to share. (This satisfies normalization by prescribing a safe final filename regardless of the original name.)"
+        },
+        {
+          "path": "frontend/public/downloads/.gitkeep",
+          "operation": "create",
+          "description": "Create the downloads folder placeholder so the directory is present in the repo even before the user-provided file is added."
+        },
+        {
+          "path": "frontend/src/config/publishedDownload.ts",
+          "operation": "create",
+          "description": "Define the single source of truth for the published download (e.g., a normalized public path like /downloads/<safe-filename> and a human-friendly English label) so UI can reference a stable URL consistently."
+        },
+        {
+          "path": "frontend/src/utils/normalizeStaticFilename.ts",
+          "operation": "create",
+          "description": "Add a small utility that can normalize an arbitrary filename into a safe shareable slug (lowercase, hyphens, strip unsafe characters). Use this for documentation/validation and to keep filename rules consistent across the app."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Add a visible English link in the site UI (footer/navigation area) that points to the published static file and opens in the same tab.",
+      "acceptanceCriteria": [
+        "A new link is present in the site navigation/footer that points to the uploaded file’s final public URL.",
+        "Clicking the link successfully downloads/opens the uploaded file in the browser.",
+        "The link text is in English and does not use placeholder wording (e.g., not 'File' or 'Download')."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useStaticAssetAvailable.ts",
+          "operation": "create",
+          "description": "Implement a lightweight hook that checks whether the configured static asset URL is actually available (e.g., by requesting it and treating non-OK responses as unavailable). This will be used to avoid rendering broken links when the file is missing."
+        },
+        {
+          "path": "frontend/src/components/SiteFooter.tsx",
+          "operation": "modify",
+          "description": "Add a new visible link under the existing footer 'Quick Links' section that points to the configured published download URL and opens in the same tab (no target=_blank). Use a clear English label from frontend/src/config/publishedDownload.ts and only render it when useStaticAssetAvailable indicates the asset exists. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "When the file is not present at build/deploy time, avoid showing a broken link and instead show a clear message on the Contact page.",
+      "acceptanceCriteria": [
+        "When the file is not present in the repo, the site does not display a broken download link.",
+        "A clear English message is shown on the Contact page explaining the file is not yet available because it has not been provided/uploaded to the build."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ContactPage.tsx",
+          "operation": "modify",
+          "description": "Add a conditional message section (using existing page layout/components) that appears when the published download is unavailable, explaining in clear English that the requested file cannot be published until it has been provided for deployment. Reuse the same availability check and config used by the footer so behavior is consistent. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}
