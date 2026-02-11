@@ -1,12 +1,13 @@
 # Specification
 
 ## Summary
-**Goal:** Publish a single user-provided file as a publicly accessible static download on the existing website, with a clear UI link to it.
+**Goal:** Finalize App Market listing metadata and improve Google indexing readiness without changing existing site functionality.
 
 **Planned changes:**
-- Add the provided file to the frontend public/static directory so it’s served directly by the site at a stable HTTPS URL on the same domain.
-- Normalize the filename (if needed) to a URL-safe version while keeping the file content unchanged.
-- Add a visible English link in the site UI (e.g., footer Quick Links/Contact) pointing to the file URL, opening in the same tab.
-- If the file is not present in the repo at build time, do not show a broken link; instead display a clear message on the Contact page that the file cannot be published until it is provided.
+- Add a single, reusable frontend source-of-truth file for App Market listing metadata containing the approved one-sentence public description (referenced from wherever needed without duplication).
+- Serve a valid XML sitemap at `/sitemap.xml` containing absolute URLs for `/`, `/services`, `/about`, and `/contact`, built from `siteConfig.displayDomain`.
+- Serve a `robots.txt` at `/robots.txt` that allows crawling and includes a `Sitemap:` directive pointing to the absolute `/sitemap.xml` URL built from `siteConfig.displayDomain`.
+- Update canonical URL generation so canonical links and `og:url` use `siteConfig.displayDomain + pathname` and exclude query strings and hash fragments.
+- Add a “Google Indexing Checklist” section to the Contact page with English step-by-step guidance for Google Search Console verification and sitemap submission, displaying `/google97dfc61df8af26fb.html` and the configured absolute sitemap URL.
 
-**User-visible outcome:** Visitors can click a clearly labeled link on the site to open/download the published file; if the file hasn’t been provided yet, they see an explanatory message instead of a broken download.
+**User-visible outcome:** The site exposes `/sitemap.xml` and `/robots.txt`, uses cleaner stable canonical URLs, and the Contact page includes clear instructions (with exact paths/URLs) to verify Search Console and submit the sitemap; App Market listing text is stored in a reusable single location.

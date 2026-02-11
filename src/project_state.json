@@ -1,34 +1,48 @@
 {
   "schemaVersion": "1.0.0",
   "projectStateVersion": 3,
-  "summary": "Website deployed on Internet Computer; user wants Google indexing via Search Console and wants a file uploaded to the site.",
+  "summary": "Digital marketing services website/app being deployed and prepared for broader distribution (App Market listing) and discoverability (Google indexing/SEO).",
   "architectural_notes": [],
-  "known_issues": [
-    "Cannot upload requested file yet because no actual file attachment/content has been received in chat."
-  ],
+  "known_issues": [],
   "isFixRequest": false,
   "existing_features": [
     {
-      "id": "feature-add-support-for-publishing-a-single-user-provided-file-as-a-static-asset-on-the-existing-website-https-fluffy-magenta-esu-draft-caffeine-xyz-by-placing-the-provided-file-into-the-frontend-static-public-directory-and-exposing-it-at-a-stable-shareable-url",
-      "title": "Add support for publishing a single user-provided file as a static asset on the existing website (https://fluffy-magenta-esu-draft.caffeine.xyz), by placing the provided file into the frontend static public directory and exposing it at a stable, shareable URL.",
+      "id": "feature-create-and-store-app-market-listing-metadata-for-this-app-using-the-approved-one-sentence-public-description-we-deliver-professional-digital-marketing-services-that-help-businesses-grow-through-seo-social-media-content-and-online-advertising-the-metadata-must-be-easy-to-reuse-for-the-app-market-publishing-workflow-e-g-a-dedicated-config-data-file-in-the-frontend-and-must-not-change-the-existing-site-functionality",
+      "title": "Create and store App Market listing metadata for this app using the approved one-sentence public description: \"We deliver professional digital marketing services that help businesses grow through SEO, social media, content, and online advertising.\" The metadata must be easy to reuse for the App Market publishing workflow (e.g., a dedicated config/data file in the frontend) and must not change the existing site functionality.",
       "reqIds": [
         "REQ-1"
       ],
       "version": 1
     },
     {
-      "id": "feature-add-a-visible-link-on-the-website-ui-to-access-the-uploaded-file-e-g-in-the-footer-under-quick-links-or-contact-using-clear-english-link-text-and-opening-in-the-same-tab",
-      "title": "Add a visible link on the website UI to access the uploaded file (e.g., in the footer under Quick Links or Contact), using clear English link text and opening in the same tab.",
+      "id": "feature-add-a-publicly-accessible-xml-sitemap-at-sitemap-xml-that-includes-the-current-public-routes-services-about-contact-using-the-canonical-base-domain-from-site-configuration-siteconfig-displaydomain-to-build-absolute-urls",
+      "title": "Add a publicly accessible XML sitemap at /sitemap.xml that includes the current public routes: /, /services, /about, /contact, using the canonical base domain from site configuration (siteConfig.displayDomain) to build absolute URLs.",
       "reqIds": [
         "REQ-2"
       ],
       "version": 1
     },
     {
-      "id": "feature-if-no-file-attachment-content-is-available-at-build-time-add-a-temporary-ui-message-in-the-contact-page-indicating-that-the-requested-file-cannot-be-published-until-the-file-is-provided-and-avoid-adding-a-broken-link",
-      "title": "If no file attachment/content is available at build time, add a temporary UI message in the Contact page indicating that the requested file cannot be published until the file is provided, and avoid adding a broken link.",
+      "id": "feature-add-a-robots-txt-at-robots-txt-that-allows-crawling-and-references-the-sitemap-location-sitemap-absolute-url-sitemap-xml-using-the-configured-domain-as-the-base",
+      "title": "Add a robots.txt at /robots.txt that allows crawling and references the sitemap location (Sitemap: <absolute-url>/sitemap.xml) using the configured domain as the base.",
       "reqIds": [
         "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-seo-canonical-url-generation-so-canonical-links-do-not-include-query-strings-or-hashes-and-prefer-a-stable-canonical-base-using-the-configured-domain-siteconfig-displaydomain-combined-with-the-current-pathname",
+      "title": "Update the SEO canonical URL generation so canonical links do not include query strings or hashes, and prefer a stable canonical base using the configured domain (siteConfig.displayDomain) combined with the current pathname.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-on-site-google-indexing-checklist-section-to-the-contact-page-that-provides-step-by-step-guidance-in-english-for-verifying-google-search-console-using-the-existing-verification-file-and-submitting-the-sitemap-url-including-displaying-the-exact-sitemap-url-and-verification-file-path",
+      "title": "Add an on-site “Google Indexing Checklist” section to the Contact page that provides step-by-step guidance (in English) for verifying Google Search Console using the existing verification file and submitting the sitemap URL, including displaying the exact sitemap URL and verification file path.",
+      "reqIds": [
+        "REQ-5"
       ],
       "version": 1
     }
@@ -36,18 +50,18 @@
   "new_feature_requests": [
     {
       "id": "AR-1",
-      "summary": "Guide user through adding site to Google Search Console, verifying ownership, and requesting indexing for faster Google visibility.",
+      "summary": "Publish the app/site to the App Market (create listing using provided public description).",
       "reqIds": [],
       "status": "pending"
     },
     {
       "id": "AR-2",
-      "summary": "Upload a user-provided file to their website (caffeine.xyz draft site) and redeploy.",
+      "summary": "Provide steps to get the site indexed by Google faster and improve search appearance (basic SEO/indexing guidance).",
       "reqIds": [],
       "status": "pending"
     }
   ],
-  "projectName": "Add user-provided file as a publicly accessible static download on the website",
+  "projectName": "Finalize App Market listing metadata and improve Google indexing readiness",
   "clarification_mode": "instant",
   "clarification_rounds": 0
 }

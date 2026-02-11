@@ -1,13 +1,10 @@
 import { Link } from '@tanstack/react-router';
-import { Mail, Phone, MapPin, Heart, FileCheck } from 'lucide-react';
+import { Mail, Phone, MapPin, FileCheck } from 'lucide-react';
 import { publishedDownload } from '@/config/publishedDownload';
 import { useStaticAssetAvailable } from '@/hooks/useStaticAssetAvailable';
 
 export default function SiteFooter() {
   const currentYear = new Date().getFullYear();
-  const appIdentifier = typeof window !== 'undefined' 
-    ? encodeURIComponent(window.location.hostname) 
-    : 'jp-digitalmarketing';
 
   const { isAvailable: isVerificationFileAvailable } = useStaticAssetAvailable(publishedDownload.path);
 
@@ -95,20 +92,9 @@ export default function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-border/40 pt-8 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-          <p className="text-sm text-muted-foreground text-center md:text-left">
+        <div className="mt-12 border-t border-border/40 pt-8">
+          <p className="text-sm text-muted-foreground text-center">
             © {currentYear} Jp Digitalmarketing. All rights reserved.
-          </p>
-          <p className="text-sm text-muted-foreground flex items-center">
-            Built with <Heart className="h-4 w-4 mx-1 text-primary fill-primary" /> using{' '}
-            <a
-              href={`https://caffeine.ai/?utm_source=Caffeine-footer&utm_medium=referral&utm_content=${appIdentifier}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ml-1 font-medium hover:text-primary transition-colors"
-            >
-              caffeine.ai
-            </a>
           </p>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { siteConfig } from '@/config/site';
 
 interface SeoProps {
   title: string;
@@ -44,8 +45,10 @@ export default function Seo({
       setMetaTag('keywords', keywords);
     }
 
-    // Canonical URL
-    const canonical = window.location.href;
+    // Canonical URL - use stable base from config + pathname only (no query/hash)
+    const pathname = window.location.pathname;
+    const canonical = `https://${siteConfig.displayDomain}${pathname}`;
+    
     let linkElement = document.querySelector('link[rel="canonical"]') as HTMLLinkElement;
     if (!linkElement) {
       linkElement = document.createElement('link');
@@ -54,7 +57,7 @@ export default function Seo({
     }
     linkElement.setAttribute('href', canonical);
 
-    // Open Graph tags
+    // Open Graph tags - use canonical URL
     setMetaTag('og:title', title, true);
     setMetaTag('og:description', description, true);
     setMetaTag('og:type', ogType, true);
@@ -70,4 +73,3 @@ export default function Seo({
 
   return null;
 }
-

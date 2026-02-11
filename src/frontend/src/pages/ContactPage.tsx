@@ -1,10 +1,11 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { MapPin, Phone, Mail, Clock, AlertCircle, CheckCircle } from 'lucide-react';
+import { MapPin, Phone, Clock, AlertCircle, CheckCircle, ExternalLink } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import ContactForm from '../components/ContactForm';
 import Seo from '../components/Seo';
 import { publishedDownload } from '@/config/publishedDownload';
 import { useStaticAssetAvailable } from '@/hooks/useStaticAssetAvailable';
+import { siteConfig } from '@/config/site';
 
 export default function ContactPage() {
   const { isAvailable: isVerificationFileAvailable, isChecking } = useStaticAssetAvailable(publishedDownload.path);
@@ -30,6 +31,8 @@ export default function ContactPage() {
       description: '9:00 AM - 6:00 PM IST',
     },
   ];
+
+  const sitemapUrl = `https://${siteConfig.displayDomain}/sitemap.xml`;
 
   return (
     <>
@@ -173,8 +176,97 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Map Section Placeholder */}
+      {/* Google Indexing Checklist Section */}
       <section className="py-16 md:py-24 bg-muted/30">
+        <div className="container">
+          <div className="max-w-3xl mx-auto">
+            <Card className="border-2">
+              <CardHeader>
+                <CardTitle className="text-2xl">Google Indexing Checklist</CardTitle>
+                <CardDescription>
+                  Follow these simple steps to get your site indexed by Google Search
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="space-y-4">
+                  <div className="flex items-start space-x-4">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground font-semibold flex-shrink-0">
+                      1
+                    </div>
+                    <div className="space-y-2 flex-1">
+                      <h3 className="font-semibold text-lg">Open Google Search Console</h3>
+                      <p className="text-muted-foreground">
+                        Go to{' '}
+                        <a
+                          href="https://search.google.com/search-console"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-medium text-primary hover:underline inline-flex items-center gap-1"
+                        >
+                          Google Search Console
+                          <ExternalLink className="h-3 w-3" />
+                        </a>
+                        {' '}and add or select your property for <strong>{siteConfig.displayDomain}</strong>
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start space-x-4">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground font-semibold flex-shrink-0">
+                      2
+                    </div>
+                    <div className="space-y-2 flex-1">
+                      <h3 className="font-semibold text-lg">Verify Your Site Ownership</h3>
+                      <p className="text-muted-foreground">
+                        Confirm that your verification file is accessible at:
+                      </p>
+                      <div className="bg-muted p-3 rounded-md border">
+                        <code className="text-sm break-all">
+                          {publishedDownload.path}
+                        </code>
+                      </div>
+                      <p className="text-sm text-muted-foreground">
+                        This file is already deployed and ready for verification.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start space-x-4">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground font-semibold flex-shrink-0">
+                      3
+                    </div>
+                    <div className="space-y-2 flex-1">
+                      <h3 className="font-semibold text-lg">Submit Your Sitemap</h3>
+                      <p className="text-muted-foreground">
+                        In Google Search Console, navigate to "Sitemaps" and submit the following URL:
+                      </p>
+                      <div className="bg-muted p-3 rounded-md border">
+                        <code className="text-sm break-all">
+                          {sitemapUrl}
+                        </code>
+                      </div>
+                      <p className="text-sm text-muted-foreground">
+                        This helps Google discover and index all your pages faster.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <Alert className="border-primary/20 bg-primary/5">
+                  <CheckCircle className="h-4 w-4 text-primary" />
+                  <AlertTitle>Ready to Go!</AlertTitle>
+                  <AlertDescription>
+                    Your site is configured with proper SEO metadata, canonical URLs, and a sitemap. Once you complete these steps, Google will begin indexing your site.
+                  </AlertDescription>
+                </Alert>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Map Section Placeholder */}
+      <section className="py-16 md:py-24">
         <div className="container">
           <Card className="border-2 overflow-hidden">
             <div className="aspect-video bg-muted flex items-center justify-center">

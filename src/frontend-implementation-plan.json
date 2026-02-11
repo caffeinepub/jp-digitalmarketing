@@ -1,72 +1,86 @@
 {
   "kind": "implementation_plan",
   "version": "1.0",
-  "title": "Publish a single static user-provided download and surface it in the site UI",
+  "title": "App Market metadata + SEO indexing readiness (sitemap, robots, canonical, checklist)",
   "requirements": [
     {
       "id": "REQ-1",
-      "summary": "Support publishing one user-provided file as a stable, publicly accessible static asset on the same website domain with a safe, shareable URL.",
+      "summary": "Add a single source-of-truth App Market listing metadata file containing the approved one-sentence public description without changing existing site behavior.",
       "acceptanceCriteria": [
-        "The file is included in the deployed frontend as a static asset (served directly by the site, not via backend).",
-        "The file is reachable via an HTTPS URL on the same domain after deployment.",
-        "If the provided filename contains spaces or unsafe characters, it is normalized so the final URL is safe to share (while preserving the original file content)."
+        "A single source-of-truth file exists in the frontend codebase containing the App Market public description exactly as approved by the user.",
+        "The App Market metadata is not duplicated across multiple files (the description is referenced from the new single source of truth).",
+        "No existing pages regress (home/services/about/contact still render)."
       ],
       "file_operations": [
         {
-          "path": "frontend/public/downloads/README.md",
+          "path": "frontend/src/config/appMarketListing.ts",
           "operation": "create",
-          "description": "Add documentation for publishing the single user-provided file as a static asset, including: (1) where to place it (frontend/public/downloads/), (2) the required normalized filename to ensure a safe URL (e.g., a lowercase, hyphenated name without spaces), and (3) the resulting stable on-site URL to share. (This satisfies normalization by prescribing a safe final filename regardless of the original name.)"
-        },
-        {
-          "path": "frontend/public/downloads/.gitkeep",
-          "operation": "create",
-          "description": "Create the downloads folder placeholder so the directory is present in the repo even before the user-provided file is added."
-        },
-        {
-          "path": "frontend/src/config/publishedDownload.ts",
-          "operation": "create",
-          "description": "Define the single source of truth for the published download (e.g., a normalized public path like /downloads/<safe-filename> and a human-friendly English label) so UI can reference a stable URL consistently."
-        },
-        {
-          "path": "frontend/src/utils/normalizeStaticFilename.ts",
-          "operation": "create",
-          "description": "Add a small utility that can normalize an arbitrary filename into a safe shareable slug (lowercase, hyphens, strip unsafe characters). Use this for documentation/validation and to keep filename rules consistent across the app."
+          "description": "Create a dedicated config/data module exporting App Market listing metadata, including the public description exactly as approved: \"We deliver professional digital marketing services that help businesses grow through SEO, social media, content, and online advertising.\" Ensure this file is the single source of truth for the description and does not alter runtime site behavior."
         }
       ]
     },
     {
       "id": "REQ-2",
-      "summary": "Add a visible English link in the site UI (footer/navigation area) that points to the published static file and opens in the same tab.",
+      "summary": "Serve a public XML sitemap at /sitemap.xml listing /, /services, /about, /contact with absolute URLs based on siteConfig.displayDomain.",
       "acceptanceCriteria": [
-        "A new link is present in the site navigation/footer that points to the uploaded file’s final public URL.",
-        "Clicking the link successfully downloads/opens the uploaded file in the browser.",
-        "The link text is in English and does not use placeholder wording (e.g., not 'File' or 'Download')."
+        "/sitemap.xml is served as a static file from the frontend and contains absolute URLs for /, /services, /about, and /contact.",
+        "The sitemap URLs use the configured domain (siteConfig.displayDomain) as the base rather than whatever host the browser is currently on.",
+        "The sitemap is valid XML (passes basic XML parsing)."
       ],
       "file_operations": [
         {
-          "path": "frontend/src/hooks/useStaticAssetAvailable.ts",
+          "path": "frontend/public/sitemap.xml",
           "operation": "create",
-          "description": "Implement a lightweight hook that checks whether the configured static asset URL is actually available (e.g., by requesting it and treating non-OK responses as unavailable). This will be used to avoid rendering broken links when the file is missing."
-        },
-        {
-          "path": "frontend/src/components/SiteFooter.tsx",
-          "operation": "modify",
-          "description": "Add a new visible link under the existing footer 'Quick Links' section that points to the configured published download URL and opens in the same tab (no target=_blank). Use a clear English label from frontend/src/config/publishedDownload.ts and only render it when useStaticAssetAvailable indicates the asset exists. Verify the component's usage instructions before implementing."
+          "description": "Add a static sitemap.xml in the public assets so it is served at /sitemap.xml. Include absolute <loc> URLs for /, /services, /about, /contact using the canonical base domain from configuration (siteConfig.displayDomain, currently 'jpdigitalmarketing.com') rather than window/host-derived values. Ensure the file is valid XML."
         }
       ]
     },
     {
       "id": "REQ-3",
-      "summary": "When the file is not present at build/deploy time, avoid showing a broken link and instead show a clear message on the Contact page.",
+      "summary": "Serve a public robots.txt at /robots.txt that allows crawling and references the absolute sitemap URL using siteConfig.displayDomain.",
       "acceptanceCriteria": [
-        "When the file is not present in the repo, the site does not display a broken download link.",
-        "A clear English message is shown on the Contact page explaining the file is not yet available because it has not been provided/uploaded to the build."
+        "/robots.txt is served as a static file from the frontend.",
+        "robots.txt includes rules that allow crawling for user agents and includes a Sitemap directive pointing to the absolute sitemap URL.",
+        "The Sitemap directive uses the configured domain as the base."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/robots.txt",
+          "operation": "create",
+          "description": "Add a static robots.txt in the public assets so it is served at /robots.txt. Allow crawling for user agents and include a Sitemap directive pointing to the absolute sitemap URL built from the configured domain (siteConfig.displayDomain, currently 'jpdigitalmarketing.com') plus /sitemap.xml."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Update SEO canonical URL generation to use a stable base derived from siteConfig.displayDomain plus current pathname, excluding query strings and hashes; keep og:url in sync.",
+      "acceptanceCriteria": [
+        "Canonical URLs generated by the Seo component do not contain '?' or '#' fragments.",
+        "Canonical URLs use a stable base derived from siteConfig.displayDomain (not raw window.location.href) and append the current pathname.",
+        "Open Graph og:url matches the canonical URL."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Seo.tsx",
+          "operation": "modify",
+          "description": "Update canonical URL computation to avoid query strings and hash fragments by composing a stable base from siteConfig.displayDomain with the current pathname only. Ensure the <link rel=\"canonical\"> href and the Open Graph og:url meta use the same canonical value."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Add a Google Indexing Checklist section to the Contact page with English step-by-step guidance, showing the exact verification file path and the exact sitemap URL.",
+      "acceptanceCriteria": [
+        "The Contact page includes a clearly labeled checklist section with steps for: (1) opening Google Search Console, (2) confirming the verification file path, and (3) submitting the sitemap URL.",
+        "The checklist displays the verification file path exactly as currently configured (/google97dfc61df8af26fb.html).",
+        "The checklist displays the sitemap URL that corresponds to the configured domain and /sitemap.xml.",
+        "All user-facing text added is in English."
       ],
       "file_operations": [
         {
           "path": "frontend/src/pages/ContactPage.tsx",
           "operation": "modify",
-          "description": "Add a conditional message section (using existing page layout/components) that appears when the published download is unavailable, explaining in clear English that the requested file cannot be published until it has been provided for deployment. Reuse the same availability check and config used by the footer so behavior is consistent. Verify the component's usage instructions before implementing."
+          "description": "Add an on-page section titled \"Google Indexing Checklist\" with English step-by-step instructions for using Google Search Console: (1) open Search Console and add/choose the property for the configured domain, (2) confirm the verification file path exactly as configured via publishedDownload.path (/google97dfc61df8af26fb.html), and (3) submit the sitemap URL shown as an absolute URL derived from siteConfig.displayDomain plus /sitemap.xml."
         }
       ]
     }

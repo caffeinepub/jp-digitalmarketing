@@ -1,48 +1,62 @@
 {
   "kind": "coverage_report",
   "version": "1.0",
-  "generatedAt": "2026-02-11T06:30:01.326Z",
+  "generatedAt": "2026-02-11T15:31:00.542Z",
   "sources": {
     "buildRequest": true,
     "implementationPlan": true
   },
   "requirements": {
-    "total": 3,
-    "implemented": 3,
+    "total": 5,
+    "implemented": 5,
     "items": [
       {
         "id": "REQ-1",
-        "summary": "Add support for publishing a single user-provided file as a static asset on the existing website (https://fluffy-magenta-esu-draft.caffeine.xyz), by placing the provided file into the frontend static public directory and exposing it at a stable, shareable URL.",
+        "summary": "Create and store App Market listing metadata for this app using the approved one-sentence public description: \"We deliver professional digital marketing services that help businesses grow through SEO, social media, content, and online advertising.\" The metadata must be easy to reuse for the App Market publishing workflow (e.g., a dedicated config/data file in the frontend) and must not change the existing site functionality.",
         "status": "implemented",
         "plannedFiles": [
-          "frontend/public/downloads/README.md",
-          "frontend/public/downloads/.gitkeep",
-          "frontend/src/config/publishedDownload.ts",
-          "frontend/src/utils/normalizeStaticFilename.ts"
+          "frontend/src/config/appMarketListing.ts"
         ],
         "matchedFiles": [
-          "frontend/public/downloads/README.md",
-          "frontend/public/downloads/.gitkeep",
-          "frontend/src/config/publishedDownload.ts",
-          "frontend/src/utils/normalizeStaticFilename.ts"
+          "frontend/src/config/appMarketListing.ts"
         ]
       },
       {
         "id": "REQ-2",
-        "summary": "Add a visible link on the website UI to access the uploaded file (e.g., in the footer under Quick Links or Contact), using clear English link text and opening in the same tab.",
+        "summary": "Add a publicly accessible XML sitemap at /sitemap.xml that includes the current public routes: /, /services, /about, /contact, using the canonical base domain from site configuration (siteConfig.displayDomain) to build absolute URLs.",
         "status": "implemented",
         "plannedFiles": [
-          "frontend/src/hooks/useStaticAssetAvailable.ts",
-          "frontend/src/components/SiteFooter.tsx"
+          "frontend/public/sitemap.xml"
         ],
         "matchedFiles": [
-          "frontend/src/hooks/useStaticAssetAvailable.ts",
-          "frontend/src/components/SiteFooter.tsx"
+          "frontend/public/sitemap.xml"
         ]
       },
       {
         "id": "REQ-3",
-        "summary": "If no file attachment/content is available at build time, add a temporary UI message in the Contact page indicating that the requested file cannot be published until the file is provided, and avoid adding a broken link.",
+        "summary": "Add a robots.txt at /robots.txt that allows crawling and references the sitemap location (Sitemap: <absolute-url>/sitemap.xml) using the configured domain as the base.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/public/robots.txt"
+        ],
+        "matchedFiles": [
+          "frontend/public/robots.txt"
+        ]
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Update the SEO canonical URL generation so canonical links do not include query strings or hashes, and prefer a stable canonical base using the configured domain (siteConfig.displayDomain) combined with the current pathname.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/Seo.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/Seo.tsx"
+        ]
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Add an on-site “Google Indexing Checklist” section to the Contact page that provides step-by-step guidance (in English) for verifying Google Search Console using the existing verification file and submitting the sitemap URL, including displaying the exact sitemap URL and verification file path.",
         "status": "implemented",
         "plannedFiles": [
           "frontend/src/pages/ContactPage.tsx"
@@ -55,18 +69,14 @@
   },
   "changedFiles": [
     "build-request.json",
-    "build-template/README.md",
     "feature_evidence.json",
     "frontend-file-summaries.txt",
     "frontend-implementation-plan.json",
-    "frontend/public/downloads/.gitkeep",
-    "frontend/public/downloads/README.md",
-    "frontend/public/google97dfc61df8af26fb.html",
-    "frontend/src/components/SiteFooter.tsx",
-    "frontend/src/config/publishedDownload.ts",
-    "frontend/src/hooks/useStaticAssetAvailable.ts",
+    "frontend/public/robots.txt",
+    "frontend/public/sitemap.xml",
+    "frontend/src/components/Seo.tsx",
+    "frontend/src/config/appMarketListing.ts",
     "frontend/src/pages/ContactPage.tsx",
-    "frontend/src/utils/normalizeStaticFilename.ts",
     "project_state.json",
     "scratch/component-selection.json",
     "spec.md",

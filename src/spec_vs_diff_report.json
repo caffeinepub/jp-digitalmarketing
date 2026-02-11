@@ -1,58 +1,50 @@
 {
   "kind": "spec_vs_diff_report",
   "version": "1.0",
-  "generatedAt": "2026-02-11T06:30:01.323Z",
-  "summary": "Implemented a static public file (`frontend/public/google97dfc61df8af26fb.html`) and added UI surfacing via a footer link plus a Contact page status message that avoids broken links by conditionally rendering based on a HEAD availability check. Filename normalization support was added as a utility but does not appear to be applied to any published asset path in the diff summary.",
+  "generatedAt": "2026-02-11T15:31:00.540Z",
+  "summary": "Most requirements are implemented: App Market metadata file added, SEO canonical URL generation updated to use siteConfig.displayDomain + pathname (no query/hash) and og:url matches, and new static sitemap.xml/robots.txt files were added. However, sitemap.xml and robots.txt appear to hardcode the domain rather than being derived from siteConfig.displayDomain as required. Contact page includes additional verification-status UI beyond the requested checklist guidance (diff is truncated but shows verification file availability alert logic).",
   "missing_requirements": [
     {
-      "id": "REQ-1",
-      "requirement": "If the provided filename contains spaces or unsafe characters, it is normalized so the final URL is safe to share (while preserving the original file content).",
-      "reason": "A normalization utility was added, but the published file path is hard-coded and there is no evidence in the diff summary that filename normalization is actually applied to the final published URL/path or used when determining the public asset location.",
+      "id": "REQ-2",
+      "requirement": "Sitemap URLs must use the canonical base domain from site configuration (siteConfig.displayDomain) to build absolute URLs.",
+      "reason": "The added sitemap.xml is a static file containing hardcoded absolute URLs to https://jpdigitalmarketing.com rather than being derived from siteConfig.displayDomain (no evidence of build-time generation from config in the diff summary).",
       "evidence": [
-        "frontend/src/utils/normalizeStaticFilename.ts",
-        "frontend/src/config/publishedDownload.ts",
-        "frontend/public/google97dfc61df8af26fb.html"
+        "frontend/public/sitemap.xml"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "robots.txt must reference the sitemap location using the configured domain (siteConfig.displayDomain) as the base.",
+      "reason": "The added robots.txt contains a hardcoded sitemap URL (https://jpdigitalmarketing.com/sitemap.xml) rather than being derived from siteConfig.displayDomain (no evidence of build-time generation from config in the diff summary).",
+      "evidence": [
+        "frontend/public/robots.txt"
       ]
     }
   ],
   "hallucinated_features": [
     {
-      "description": "Added a React Query-based HEAD check hook to detect static asset availability and conditionally render UI.",
-      "reason": "The BuildRequest only required avoiding broken links and showing a message when the file is not present; it did not request runtime network checking or React Query integration to detect presence.",
+      "description": "Added a \"Verification Status Alert\" on the Contact page that checks availability of the Google verification file via a hook and conditionally shows success/error alerts.",
+      "reason": "REQ-5 asked for an on-site \"Google Indexing Checklist\" section with step-by-step guidance and displaying the verification file path and sitemap URL; it did not request runtime availability checking or status alerts.",
       "evidence": [
-        "frontend/src/hooks/useStaticAssetAvailable.ts",
-        "frontend/src/components/SiteFooter.tsx",
         "frontend/src/pages/ContactPage.tsx"
       ]
     },
     {
-      "description": "Added a dedicated downloads directory scaffold and documentation (`frontend/public/downloads/.gitkeep`, `frontend/public/downloads/README.md`).",
-      "reason": "The request asked to place the provided file into the frontend static public directory and expose it at a stable URL; it did not explicitly request creating a downloads folder scaffold or README documentation.",
+      "description": "App Market listing metadata includes additional fields (name/category/tags) beyond the required single approved public description.",
+      "reason": "REQ-1 only requires storing App Market listing metadata with the exact approved one-sentence public description as a single source of truth; additional metadata fields were not requested (though they may be harmless).",
       "evidence": [
-        "frontend/public/downloads/.gitkeep",
-        "frontend/public/downloads/README.md"
-      ]
-    },
-    {
-      "description": "Added Google Search Console-specific UI copy encouraging completing verification in Search Console.",
-      "reason": "Non-goals explicitly include guiding the user through Google Search Console setup; the Contact page messaging goes beyond a simple “file not provided yet” notice and includes process guidance when available.",
-      "evidence": [
-        "frontend/src/pages/ContactPage.tsx",
-        "frontend/src/config/publishedDownload.ts"
+        "frontend/src/config/appMarketListing.ts"
       ]
     }
   ],
   "confidence": 0.72,
   "changed_files": [
     "frontend-file-summaries.txt",
-    "frontend/public/downloads/.gitkeep",
-    "frontend/public/downloads/README.md",
-    "frontend/public/google97dfc61df8af26fb.html",
-    "frontend/src/components/SiteFooter.tsx",
-    "frontend/src/config/publishedDownload.ts",
-    "frontend/src/hooks/useStaticAssetAvailable.ts",
+    "frontend/public/robots.txt",
+    "frontend/public/sitemap.xml",
+    "frontend/src/components/Seo.tsx",
+    "frontend/src/config/appMarketListing.ts",
     "frontend/src/pages/ContactPage.tsx",
-    "frontend/src/utils/normalizeStaticFilename.ts",
     "project_state.json"
   ]
 }
