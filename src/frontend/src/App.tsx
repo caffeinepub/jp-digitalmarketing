@@ -5,6 +5,7 @@ import HomePage from './pages/HomePage';
 import ServicesPage from './pages/ServicesPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
+import SeoHeadingsPage from './pages/SeoHeadingsPage';
 
 function Layout() {
   return (
@@ -46,11 +47,18 @@ const contactRoute = createRoute({
   component: ContactPage,
 });
 
+const seoRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/seo',
+  component: SeoHeadingsPage,
+});
+
 const routeTree = rootRoute.addChildren([
   indexRoute,
   servicesRoute,
   aboutRoute,
   contactRoute,
+  seoRoute,
 ]);
 
 const router = createRouter({ routeTree });
@@ -64,4 +72,3 @@ declare module '@tanstack/react-router' {
 export default function App() {
   return <RouterProvider router={router} />;
 }
-

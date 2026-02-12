@@ -1,68 +1,34 @@
 {
   "kind": "coverage_report",
   "version": "1.0",
-  "generatedAt": "2026-02-11T15:31:00.542Z",
+  "generatedAt": "2026-02-12T04:44:10.653Z",
   "sources": {
     "buildRequest": true,
     "implementationPlan": true
   },
   "requirements": {
-    "total": 5,
-    "implemented": 5,
+    "total": 2,
+    "implemented": 1,
     "items": [
       {
         "id": "REQ-1",
-        "summary": "Create and store App Market listing metadata for this app using the approved one-sentence public description: \"We deliver professional digital marketing services that help businesses grow through SEO, social media, content, and online advertising.\" The metadata must be easy to reuse for the App Market publishing workflow (e.g., a dedicated config/data file in the frontend) and must not change the existing site functionality.",
-        "status": "implemented",
+        "summary": "Add the two user-uploaded images (DSC002841-removebg-preview-3.png and DSC002841-removebg-preview-4.png) to the frontend as publicly served static assets under `frontend/public/assets/generated/` and ensure they can be loaded directly via the browser at `/assets/generated/<filename>`.",
+        "status": "missing",
         "plannedFiles": [
-          "frontend/src/config/appMarketListing.ts"
+          "frontend/public/assets/generated/DSC002841-removebg-preview-3.png",
+          "frontend/public/assets/generated/DSC002841-removebg-preview-4.png"
         ],
-        "matchedFiles": [
-          "frontend/src/config/appMarketListing.ts"
-        ]
+        "matchedFiles": []
       },
       {
         "id": "REQ-2",
-        "summary": "Add a publicly accessible XML sitemap at /sitemap.xml that includes the current public routes: /, /services, /about, /contact, using the canonical base domain from site configuration (siteConfig.displayDomain) to build absolute URLs.",
+        "summary": "Update the About page founder profile section (`frontend/src/pages/AboutPage.tsx`) to display one of the uploaded images as the founder portrait and add a short descriptive caption directly beneath the image (user-facing text must be in English).",
         "status": "implemented",
         "plannedFiles": [
-          "frontend/public/sitemap.xml"
+          "frontend/src/pages/AboutPage.tsx"
         ],
         "matchedFiles": [
-          "frontend/public/sitemap.xml"
-        ]
-      },
-      {
-        "id": "REQ-3",
-        "summary": "Add a robots.txt at /robots.txt that allows crawling and references the sitemap location (Sitemap: <absolute-url>/sitemap.xml) using the configured domain as the base.",
-        "status": "implemented",
-        "plannedFiles": [
-          "frontend/public/robots.txt"
-        ],
-        "matchedFiles": [
-          "frontend/public/robots.txt"
-        ]
-      },
-      {
-        "id": "REQ-4",
-        "summary": "Update the SEO canonical URL generation so canonical links do not include query strings or hashes, and prefer a stable canonical base using the configured domain (siteConfig.displayDomain) combined with the current pathname.",
-        "status": "implemented",
-        "plannedFiles": [
-          "frontend/src/components/Seo.tsx"
-        ],
-        "matchedFiles": [
-          "frontend/src/components/Seo.tsx"
-        ]
-      },
-      {
-        "id": "REQ-5",
-        "summary": "Add an on-site “Google Indexing Checklist” section to the Contact page that provides step-by-step guidance (in English) for verifying Google Search Console using the existing verification file and submitting the sitemap URL, including displaying the exact sitemap URL and verification file path.",
-        "status": "implemented",
-        "plannedFiles": [
-          "frontend/src/pages/ContactPage.tsx"
-        ],
-        "matchedFiles": [
-          "frontend/src/pages/ContactPage.tsx"
+          "frontend/src/pages/AboutPage.tsx"
         ]
       }
     ]
@@ -72,11 +38,7 @@
     "feature_evidence.json",
     "frontend-file-summaries.txt",
     "frontend-implementation-plan.json",
-    "frontend/public/robots.txt",
-    "frontend/public/sitemap.xml",
-    "frontend/src/components/Seo.tsx",
-    "frontend/src/config/appMarketListing.ts",
-    "frontend/src/pages/ContactPage.tsx",
+    "frontend/src/pages/AboutPage.tsx",
     "project_state.json",
     "scratch/component-selection.json",
     "spec.md",

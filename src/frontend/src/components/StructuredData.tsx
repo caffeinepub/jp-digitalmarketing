@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { siteConfig } from '@/config/site';
 
 interface StructuredDataProps {
   type?: 'LocalBusiness' | 'Organization';
@@ -9,10 +10,10 @@ export default function StructuredData({ type = 'LocalBusiness' }: StructuredDat
     const structuredData = {
       '@context': 'https://schema.org',
       '@type': type,
-      name: 'Jp Digitalmarketing',
+      name: siteConfig.businessName,
       author: {
         '@type': 'Person',
-        name: 'Jigyasa Panwar',
+        name: siteConfig.founder,
       },
       address: {
         '@type': 'PostalAddress',
@@ -21,8 +22,8 @@ export default function StructuredData({ type = 'LocalBusiness' }: StructuredDat
         addressRegion: 'Punjab',
         addressCountry: 'IN',
       },
-      telephone: '+91 8968855387',
-      url: window.location.origin,
+      telephone: siteConfig.phone,
+      url: `https://${siteConfig.displayDomain}`,
       description: 'Professional digital marketing services including SEO optimization, social media marketing, and performance analytics.',
       priceRange: '$$',
     };
@@ -47,4 +48,3 @@ export default function StructuredData({ type = 'LocalBusiness' }: StructuredDat
 
   return null;
 }
-

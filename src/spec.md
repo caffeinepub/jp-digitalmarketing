@@ -1,13 +1,11 @@
 # Specification
 
 ## Summary
-**Goal:** Finalize App Market listing metadata and improve Google indexing readiness without changing existing site functionality.
+**Goal:** Add the user-uploaded founder photo(s) to the site and display a founder portrait with an English caption on the About page.
 
 **Planned changes:**
-- Add a single, reusable frontend source-of-truth file for App Market listing metadata containing the approved one-sentence public description (referenced from wherever needed without duplication).
-- Serve a valid XML sitemap at `/sitemap.xml` containing absolute URLs for `/`, `/services`, `/about`, and `/contact`, built from `siteConfig.displayDomain`.
-- Serve a `robots.txt` at `/robots.txt` that allows crawling and includes a `Sitemap:` directive pointing to the absolute `/sitemap.xml` URL built from `siteConfig.displayDomain`.
-- Update canonical URL generation so canonical links and `og:url` use `siteConfig.displayDomain + pathname` and exclude query strings and hash fragments.
-- Add a “Google Indexing Checklist” section to the Contact page with English step-by-step guidance for Google Search Console verification and sitemap submission, displaying `/google97dfc61df8af26fb.html` and the configured absolute sitemap URL.
+- Add the two uploaded images to `frontend/public/assets/generated/` so they are publicly accessible at `/assets/generated/DSC002841-removebg-preview-3.png` and `/assets/generated/DSC002841-removebg-preview-4.png`.
+- Update `frontend/src/pages/AboutPage.tsx` to use one of the uploaded images as the founder portrait and render a short English caption directly beneath it.
+- Ensure the founder image stays within the existing 3:4 portrait container without overflow or distortion on mobile and desktop.
 
-**User-visible outcome:** The site exposes `/sitemap.xml` and `/robots.txt`, uses cleaner stable canonical URLs, and the Contact page includes clear instructions (with exact paths/URLs) to verify Search Console and submit the sitemap; App Market listing text is stored in a reusable single location.
+**User-visible outcome:** Visitors to the About page see an updated founder portrait (from the newly uploaded photo) with a short English description beneath it, and the image URLs are directly accessible under `/assets/generated/`.

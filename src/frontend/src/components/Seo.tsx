@@ -57,18 +57,19 @@ export default function Seo({
     }
     linkElement.setAttribute('href', canonical);
 
-    // Open Graph tags - use canonical URL
+    // Open Graph tags - use canonical URL and stable domain for images
+    const ogImageUrl = `https://${siteConfig.displayDomain}${ogImage}`;
     setMetaTag('og:title', title, true);
     setMetaTag('og:description', description, true);
     setMetaTag('og:type', ogType, true);
     setMetaTag('og:url', canonical, true);
-    setMetaTag('og:image', new URL(ogImage, window.location.origin).href, true);
+    setMetaTag('og:image', ogImageUrl, true);
 
-    // Twitter Card tags
+    // Twitter Card tags - use stable domain for images
     setMetaTag('twitter:card', twitterCard);
     setMetaTag('twitter:title', title);
     setMetaTag('twitter:description', description);
-    setMetaTag('twitter:image', new URL(ogImage, window.location.origin).href);
+    setMetaTag('twitter:image', ogImageUrl);
   }, [title, description, author, keywords, ogType, ogImage, twitterCard]);
 
   return null;

@@ -2,28 +2,10 @@
   "kind": "feature_evidence_report",
   "features": [
     {
-      "featureId": "feature-create-and-store-app-market-listing-metadata-for-this-app-using-the-approved-one-sentence-public-description-we-deliver-professional-digital-marketing-services-that-help-businesses-grow-through-seo-social-media-content-and-online-advertising-the-metadata-must-be-easy-to-reuse-for-the-app-market-publishing-workflow-e-g-a-dedicated-config-data-file-in-the-frontend-and-must-not-change-the-existing-site-functionality",
-      "featureTitle": "Create and store App Market listing metadata for this app using the approved one-sentence public description: \"We deliver professional digital marketing services that help businesses grow through SEO, social media, content, and online advertising.\" The metadata must be easy to reuse for the App Market publishing workflow (e.g., a dedicated config/data file in the frontend) and must not change the existing site functionality.",
+      "featureId": "feature-update-the-about-page-founder-profile-section-frontend-src-pages-aboutpage-tsx-to-display-one-of-the-uploaded-images-as-the-founder-portrait-and-add-a-short-descriptive-caption-directly-beneath-the-image-user-facing-text-must-be-in-english",
+      "featureTitle": "Update the About page founder profile section (`frontend/src/pages/AboutPage.tsx`) to display one of the uploaded images as the founder portrait and add a short descriptive caption directly beneath the image (user-facing text must be in English).",
       "files": [
-        "frontend/src/config/appMarketListing.ts"
-      ],
-      "components": [
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-1"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-add-a-publicly-accessible-xml-sitemap-at-sitemap-xml-that-includes-the-current-public-routes-services-about-contact-using-the-canonical-base-domain-from-site-configuration-siteconfig-displaydomain-to-build-absolute-urls",
-      "featureTitle": "Add a publicly accessible XML sitemap at /sitemap.xml that includes the current public routes: /, /services, /about, /contact, using the canonical base domain from site configuration (siteConfig.displayDomain) to build absolute URLs.",
-      "files": [
-        "frontend/public/sitemap.xml"
+        "frontend/src/pages/AboutPage.tsx"
       ],
       "components": [
         "core-infrastructure@1.0.2",
@@ -34,60 +16,6 @@
       ],
       "testIds": [
         "REQ-2"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-add-a-robots-txt-at-robots-txt-that-allows-crawling-and-references-the-sitemap-location-sitemap-absolute-url-sitemap-xml-using-the-configured-domain-as-the-base",
-      "featureTitle": "Add a robots.txt at /robots.txt that allows crawling and references the sitemap location (Sitemap: <absolute-url>/sitemap.xml) using the configured domain as the base.",
-      "files": [
-        "frontend/public/robots.txt"
-      ],
-      "components": [
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-3"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-update-the-seo-canonical-url-generation-so-canonical-links-do-not-include-query-strings-or-hashes-and-prefer-a-stable-canonical-base-using-the-configured-domain-siteconfig-displaydomain-combined-with-the-current-pathname",
-      "featureTitle": "Update the SEO canonical URL generation so canonical links do not include query strings or hashes, and prefer a stable canonical base using the configured domain (siteConfig.displayDomain) combined with the current pathname.",
-      "files": [
-        "frontend/src/components/Seo.tsx"
-      ],
-      "components": [
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-4"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-add-an-on-site-google-indexing-checklist-section-to-the-contact-page-that-provides-step-by-step-guidance-in-english-for-verifying-google-search-console-using-the-existing-verification-file-and-submitting-the-sitemap-url-including-displaying-the-exact-sitemap-url-and-verification-file-path",
-      "featureTitle": "Add an on-site “Google Indexing Checklist” section to the Contact page that provides step-by-step guidance (in English) for verifying Google Search Console using the existing verification file and submitting the sitemap URL, including displaying the exact sitemap URL and verification file path.",
-      "files": [
-        "frontend/src/pages/ContactPage.tsx"
-      ],
-      "components": [
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-5"
       ],
       "confidence": "high"
     }

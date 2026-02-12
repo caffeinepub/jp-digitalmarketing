@@ -1,166 +1,192 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { MapPin, Phone, Clock, AlertCircle, CheckCircle, ExternalLink } from 'lucide-react';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Badge } from '@/components/ui/badge';
+import { MapPin, Phone, Mail, CheckCircle2, XCircle, Loader2, ExternalLink } from 'lucide-react';
 import ContactForm from '../components/ContactForm';
 import Seo from '../components/Seo';
-import { publishedDownload } from '@/config/publishedDownload';
-import { useStaticAssetAvailable } from '@/hooks/useStaticAssetAvailable';
 import { siteConfig } from '@/config/site';
+import { useStaticAssetAvailable } from '@/hooks/useStaticAssetAvailable';
 
 export default function ContactPage() {
-  const { isAvailable: isVerificationFileAvailable, isChecking } = useStaticAssetAvailable(publishedDownload.path);
+  const { isAvailable: isRobotsTxtAvailable, isChecking: isCheckingRobots } = 
+    useStaticAssetAvailable('/robots.txt');
+  const { isAvailable: isSitemapAvailable, isChecking: isCheckingSitemap } = 
+    useStaticAssetAvailable('/sitemap.xml');
+  const { isAvailable: isFounderPhotoAvailable, isChecking: isCheckingFounderPhoto } = 
+    useStaticAssetAvailable('/assets/generated/founder-photo-cropped.dim_900x1200.png');
 
-  const contactInfo = [
+  const verificationAssets = [
     {
-      icon: MapPin,
-      title: 'Visit Us',
-      content: '#25 Top Enclave, Ropar Punjab',
-      description: 'Our office is open for in-person consultations',
+      name: 'robots.txt',
+      path: '/robots.txt',
+      url: `https://${siteConfig.displayDomain}/robots.txt`,
+      isAvailable: isRobotsTxtAvailable,
+      isChecking: isCheckingRobots,
+      description: 'Crawler instructions file',
     },
     {
-      icon: Phone,
-      title: 'Call Us',
-      content: '+91 8968855387',
-      link: 'tel:+918968855387',
-      description: 'Available during business hours',
+      name: 'sitemap.xml',
+      path: '/sitemap.xml',
+      url: `https://${siteConfig.displayDomain}/sitemap.xml`,
+      isAvailable: isSitemapAvailable,
+      isChecking: isCheckingSitemap,
+      description: 'Site structure map for search engines',
     },
     {
-      icon: Clock,
-      title: 'Business Hours',
-      content: 'Monday - Saturday',
-      description: '9:00 AM - 6:00 PM IST',
+      name: 'founder-photo-cropped.dim_900x1200.png',
+      path: '/assets/generated/founder-photo-cropped.dim_900x1200.png',
+      url: `https://${siteConfig.displayDomain}/assets/generated/founder-photo-cropped.dim_900x1200.png`,
+      isAvailable: isFounderPhotoAvailable,
+      isChecking: isCheckingFounderPhoto,
+      description: 'Founder portrait image (900×1200, 3:4 aspect ratio)',
     },
   ];
-
-  const sitemapUrl = `https://${siteConfig.displayDomain}/sitemap.xml`;
 
   return (
     <>
       <Seo
-        title="Contact Jp Digitalmarketing - Get In Touch"
-        description="Contact Jp Digitalmarketing for professional digital marketing services. Located in Ropar, Punjab. Call +91 8968855387 or visit us at #25 Top Enclave."
-        keywords="contact Jp Digitalmarketing, digital marketing consultation, Ropar Punjab, Jigyasa Panwar contact"
+        title="Contact Jp Digitalmarketing - Get Your Free Consultation"
+        description="Ready to grow your business? Contact Jp Digitalmarketing for a free consultation. Located in Ropar, Punjab. Call +91 8968855387 or fill out our contact form."
+        keywords="contact digital marketing agency, free consultation, Ropar Punjab, Jigyasa Panwar contact"
       />
 
       {/* Hero Section */}
-      <section className="bg-gradient-to-b from-background to-muted/30 py-16 md:py-24">
+      <section className="relative overflow-hidden bg-gradient-to-b from-background to-muted/30 py-20 md:py-28">
         <div className="container">
           <div className="max-w-3xl mx-auto text-center space-y-6">
             <h1 className="font-display">
-              Let's Start a Conversation
+              Let's Start Your Digital Journey
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground">
-              Have a project in mind or questions about our services? We'd love to hear from you. Reach out and let's discuss how we can help your business grow.
+              Ready to transform your online presence? Get in touch for a free consultation and discover how we can help your business grow. For more information about search engine optimization, visit <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Google's SEO Starter Guide</a>.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Verification Status Alert */}
-      {!isChecking && (
-        <section className="py-8">
-          <div className="container">
-            <div className="max-w-3xl mx-auto">
-              {isVerificationFileAvailable ? (
-                <Alert className="border-primary/20 bg-primary/5">
-                  <CheckCircle className="h-4 w-4 text-primary" />
-                  <AlertTitle>Google Verification File Published</AlertTitle>
-                  <AlertDescription>
-                    Your Google Search Console verification file is now live and accessible at{' '}
-                    <a 
-                      href={publishedDownload.path}
-                      className="font-medium underline hover:text-primary transition-colors"
-                    >
-                      {publishedDownload.path}
-                    </a>
-                    . You can now complete the verification process in Google Search Console.
-                  </AlertDescription>
-                </Alert>
-              ) : (
-                <Alert variant="destructive">
-                  <AlertCircle className="h-4 w-4" />
-                  <AlertTitle>Verification File Not Available</AlertTitle>
-                  <AlertDescription>
-                    The Google Search Console verification file has not been deployed yet. To publish your verification file, it must be included in the build and deployment process. Once deployed, it will be accessible on this website.
-                  </AlertDescription>
-                </Alert>
-              )}
-            </div>
+      {/* Public SEO & Availability Verification */}
+      <section className="py-12 md:py-16 bg-muted/30">
+        <div className="container">
+          <div className="max-w-4xl mx-auto">
+            <Card className="border-2 border-border/80 shadow-lg">
+              <CardHeader>
+                <CardTitle className="text-2xl">Public SEO & Availability Verification</CardTitle>
+                <CardDescription>
+                  Real-time status of critical SEO assets for search engine crawlers and indexing
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                {verificationAssets.map((asset, index) => (
+                  <div key={index} className="flex items-start justify-between p-4 border-2 border-border/60 rounded-lg hover:border-primary/30 transition-colors">
+                    <div className="flex-1 space-y-1">
+                      <div className="flex items-center gap-2">
+                        <h4 className="font-semibold">{asset.name}</h4>
+                        {asset.isChecking ? (
+                          <Badge variant="outline" className="gap-1">
+                            <Loader2 className="h-3 w-3 animate-spin" />
+                            Checking
+                          </Badge>
+                        ) : asset.isAvailable ? (
+                          <Badge variant="default" className="gap-1 bg-green-600">
+                            <CheckCircle2 className="h-3 w-3" />
+                            Available
+                          </Badge>
+                        ) : (
+                          <Badge variant="destructive" className="gap-1">
+                            <XCircle className="h-3 w-3" />
+                            Not Found
+                          </Badge>
+                        )}
+                      </div>
+                      <p className="text-sm text-muted-foreground">{asset.description}</p>
+                      <a
+                        href={asset.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm text-primary hover:underline inline-flex items-center gap-1"
+                      >
+                        {asset.url}
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    </div>
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
           </div>
-        </section>
-      )}
+        </div>
+      </section>
 
-      {/* Contact Section */}
-      <section className="py-16 md:py-24">
+      {/* Contact Information & Form */}
+      <section className="py-20 md:py-28">
         <div className="container">
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-            {/* Contact Information */}
+            {/* Contact Info */}
             <div className="space-y-8">
               <div className="space-y-4">
-                <h2 className="font-display">Get In Touch</h2>
+                <h2 className="font-display text-3xl md:text-4xl">Get in Touch</h2>
                 <p className="text-lg text-muted-foreground">
-                  Whether you're looking to start a new project, need expert advice, or just want to learn more about our services, we're here to help.
+                  We're here to answer your questions and discuss how we can help your business succeed online.
                 </p>
               </div>
 
               <div className="space-y-6">
-                {contactInfo.map((info, index) => (
-                  <Card key={index} className="border-2">
-                    <CardHeader>
-                      <div className="flex items-start space-x-4">
-                        <div className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 flex-shrink-0">
-                          <info.icon className="h-6 w-6 text-primary" />
-                        </div>
-                        <div className="space-y-1 flex-1">
-                          <CardTitle className="text-lg">{info.title}</CardTitle>
-                          {info.link ? (
-                            <a
-                              href={info.link}
-                              className="text-base font-medium text-foreground hover:text-primary transition-colors block"
-                            >
-                              {info.content}
-                            </a>
-                          ) : (
-                            <p className="text-base font-medium text-foreground">{info.content}</p>
-                          )}
-                          <CardDescription>{info.description}</CardDescription>
-                        </div>
+                <Card className="border-2 border-border/80 hover:border-primary/30 hover:shadow-lg transition-all duration-300">
+                  <CardHeader>
+                    <div className="flex items-start space-x-4">
+                      <div className="mt-1 h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0 shadow-md">
+                        <MapPin className="h-5 w-5 text-primary" />
                       </div>
-                    </CardHeader>
-                  </Card>
-                ))}
-              </div>
+                      <div>
+                        <CardTitle className="text-lg">Visit Us</CardTitle>
+                        <CardDescription className="mt-2">
+                          {siteConfig.address}
+                        </CardDescription>
+                      </div>
+                    </div>
+                  </CardHeader>
+                </Card>
 
-              <Card className="border-2 border-primary/20 bg-primary/5">
-                <CardHeader>
-                  <CardTitle className="text-lg">Why Choose Us?</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <ul className="space-y-2 text-muted-foreground">
-                    <li className="flex items-start">
-                      <span className="mr-2">•</span>
-                      <span>Personalized strategies tailored to your business</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="mr-2">•</span>
-                      <span>Transparent communication and reporting</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="mr-2">•</span>
-                      <span>Proven track record of delivering results</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="mr-2">•</span>
-                      <span>Dedicated support throughout your journey</span>
-                    </li>
-                  </ul>
-                </CardContent>
-              </Card>
+                <Card className="border-2 border-border/80 hover:border-primary/30 hover:shadow-lg transition-all duration-300">
+                  <CardHeader>
+                    <div className="flex items-start space-x-4">
+                      <div className="mt-1 h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0 shadow-md">
+                        <Phone className="h-5 w-5 text-primary" />
+                      </div>
+                      <div>
+                        <CardTitle className="text-lg">Call Us</CardTitle>
+                        <CardDescription className="mt-2">
+                          <a href={`tel:${siteConfig.phone}`} className="hover:text-primary transition-colors">
+                            {siteConfig.phone}
+                          </a>
+                        </CardDescription>
+                      </div>
+                    </div>
+                  </CardHeader>
+                </Card>
+
+                <Card className="border-2 border-border/80 hover:border-primary/30 hover:shadow-lg transition-all duration-300">
+                  <CardHeader>
+                    <div className="flex items-start space-x-4">
+                      <div className="mt-1 h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0 shadow-md">
+                        <Mail className="h-5 w-5 text-primary" />
+                      </div>
+                      <div>
+                        <CardTitle className="text-lg">Business Hours</CardTitle>
+                        <CardDescription className="mt-2">
+                          Monday - Friday: 9:00 AM - 6:00 PM<br />
+                          Saturday: 10:00 AM - 4:00 PM<br />
+                          Sunday: Closed
+                        </CardDescription>
+                      </div>
+                    </div>
+                  </CardHeader>
+                </Card>
+              </div>
             </div>
 
             {/* Contact Form */}
             <div>
-              <Card className="border-2">
+              <Card className="border-2 border-border/80 shadow-lg">
                 <CardHeader>
                   <CardTitle className="text-2xl">Send Us a Message</CardTitle>
                   <CardDescription>
@@ -176,108 +202,21 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Google Indexing Checklist Section */}
-      <section className="py-16 md:py-24 bg-muted/30">
+      {/* Map Placeholder */}
+      <section className="py-20 md:py-28">
         <div className="container">
-          <div className="max-w-3xl mx-auto">
-            <Card className="border-2">
-              <CardHeader>
-                <CardTitle className="text-2xl">Google Indexing Checklist</CardTitle>
-                <CardDescription>
-                  Follow these simple steps to get your site indexed by Google Search
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <div className="space-y-4">
-                  <div className="flex items-start space-x-4">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground font-semibold flex-shrink-0">
-                      1
-                    </div>
-                    <div className="space-y-2 flex-1">
-                      <h3 className="font-semibold text-lg">Open Google Search Console</h3>
-                      <p className="text-muted-foreground">
-                        Go to{' '}
-                        <a
-                          href="https://search.google.com/search-console"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="font-medium text-primary hover:underline inline-flex items-center gap-1"
-                        >
-                          Google Search Console
-                          <ExternalLink className="h-3 w-3" />
-                        </a>
-                        {' '}and add or select your property for <strong>{siteConfig.displayDomain}</strong>
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start space-x-4">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground font-semibold flex-shrink-0">
-                      2
-                    </div>
-                    <div className="space-y-2 flex-1">
-                      <h3 className="font-semibold text-lg">Verify Your Site Ownership</h3>
-                      <p className="text-muted-foreground">
-                        Confirm that your verification file is accessible at:
-                      </p>
-                      <div className="bg-muted p-3 rounded-md border">
-                        <code className="text-sm break-all">
-                          {publishedDownload.path}
-                        </code>
-                      </div>
-                      <p className="text-sm text-muted-foreground">
-                        This file is already deployed and ready for verification.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start space-x-4">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground font-semibold flex-shrink-0">
-                      3
-                    </div>
-                    <div className="space-y-2 flex-1">
-                      <h3 className="font-semibold text-lg">Submit Your Sitemap</h3>
-                      <p className="text-muted-foreground">
-                        In Google Search Console, navigate to "Sitemaps" and submit the following URL:
-                      </p>
-                      <div className="bg-muted p-3 rounded-md border">
-                        <code className="text-sm break-all">
-                          {sitemapUrl}
-                        </code>
-                      </div>
-                      <p className="text-sm text-muted-foreground">
-                        This helps Google discover and index all your pages faster.
-                      </p>
-                    </div>
-                  </div>
+          <div className="max-w-4xl mx-auto">
+            <Card className="overflow-hidden border-2 border-border/80 shadow-lg">
+              <div className="aspect-video bg-muted flex items-center justify-center">
+                <div className="text-center space-y-2">
+                  <MapPin className="h-12 w-12 text-muted-foreground mx-auto" />
+                  <p className="text-muted-foreground">
+                    {siteConfig.address}
+                  </p>
                 </div>
-
-                <Alert className="border-primary/20 bg-primary/5">
-                  <CheckCircle className="h-4 w-4 text-primary" />
-                  <AlertTitle>Ready to Go!</AlertTitle>
-                  <AlertDescription>
-                    Your site is configured with proper SEO metadata, canonical URLs, and a sitemap. Once you complete these steps, Google will begin indexing your site.
-                  </AlertDescription>
-                </Alert>
-              </CardContent>
+              </div>
             </Card>
           </div>
-        </div>
-      </section>
-
-      {/* Map Section Placeholder */}
-      <section className="py-16 md:py-24">
-        <div className="container">
-          <Card className="border-2 overflow-hidden">
-            <div className="aspect-video bg-muted flex items-center justify-center">
-              <div className="text-center space-y-2">
-                <MapPin className="h-12 w-12 text-muted-foreground mx-auto" />
-                <p className="text-muted-foreground">
-                  #25 Top Enclave, Ropar Punjab
-                </p>
-              </div>
-            </div>
-          </Card>
         </div>
       </section>
     </>

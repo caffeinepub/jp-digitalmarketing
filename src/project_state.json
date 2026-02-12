@@ -1,48 +1,21 @@
 {
   "schemaVersion": "1.0.0",
   "projectStateVersion": 3,
-  "summary": "Digital marketing services website/app being deployed and prepared for broader distribution (App Market listing) and discoverability (Google indexing/SEO).",
-  "architectural_notes": [],
-  "known_issues": [],
+  "summary": "Website deployment project including domain connection (jpdigitalmarketing.net) and content updates (adding a photo with description).",
+  "architectural_notes": [
+    "Domain jpdigitalmarketing.net to be connected via iFreeDomains using: A record @ -> 800a7-aqaaa-aaaal-qabfq-cai.icp0.io and CNAME www -> jpdigitalmarketing.net"
+  ],
+  "known_issues": [
+    "Photo to add was not provided in the conversation (no image/attachment/URL), so content update is blocked pending the actual photo and description details."
+  ],
   "isFixRequest": false,
+  "imageRequirements": "## Edit Images\n- Replace the current founder portrait image using the newly uploaded photo while preserving 3:4 framing and exporting at exactly 900×1200 (founder-photo-cropped.dim_900x1200.png > founder-photo-cropped.dim_900x1200.png)",
   "existing_features": [
     {
-      "id": "feature-create-and-store-app-market-listing-metadata-for-this-app-using-the-approved-one-sentence-public-description-we-deliver-professional-digital-marketing-services-that-help-businesses-grow-through-seo-social-media-content-and-online-advertising-the-metadata-must-be-easy-to-reuse-for-the-app-market-publishing-workflow-e-g-a-dedicated-config-data-file-in-the-frontend-and-must-not-change-the-existing-site-functionality",
-      "title": "Create and store App Market listing metadata for this app using the approved one-sentence public description: \"We deliver professional digital marketing services that help businesses grow through SEO, social media, content, and online advertising.\" The metadata must be easy to reuse for the App Market publishing workflow (e.g., a dedicated config/data file in the frontend) and must not change the existing site functionality.",
-      "reqIds": [
-        "REQ-1"
-      ],
-      "version": 1
-    },
-    {
-      "id": "feature-add-a-publicly-accessible-xml-sitemap-at-sitemap-xml-that-includes-the-current-public-routes-services-about-contact-using-the-canonical-base-domain-from-site-configuration-siteconfig-displaydomain-to-build-absolute-urls",
-      "title": "Add a publicly accessible XML sitemap at /sitemap.xml that includes the current public routes: /, /services, /about, /contact, using the canonical base domain from site configuration (siteConfig.displayDomain) to build absolute URLs.",
+      "id": "feature-update-the-about-page-founder-profile-section-frontend-src-pages-aboutpage-tsx-to-display-one-of-the-uploaded-images-as-the-founder-portrait-and-add-a-short-descriptive-caption-directly-beneath-the-image-user-facing-text-must-be-in-english",
+      "title": "Update the About page founder profile section (`frontend/src/pages/AboutPage.tsx`) to display one of the uploaded images as the founder portrait and add a short descriptive caption directly beneath the image (user-facing text must be in English).",
       "reqIds": [
         "REQ-2"
-      ],
-      "version": 1
-    },
-    {
-      "id": "feature-add-a-robots-txt-at-robots-txt-that-allows-crawling-and-references-the-sitemap-location-sitemap-absolute-url-sitemap-xml-using-the-configured-domain-as-the-base",
-      "title": "Add a robots.txt at /robots.txt that allows crawling and references the sitemap location (Sitemap: <absolute-url>/sitemap.xml) using the configured domain as the base.",
-      "reqIds": [
-        "REQ-3"
-      ],
-      "version": 1
-    },
-    {
-      "id": "feature-update-the-seo-canonical-url-generation-so-canonical-links-do-not-include-query-strings-or-hashes-and-prefer-a-stable-canonical-base-using-the-configured-domain-siteconfig-displaydomain-combined-with-the-current-pathname",
-      "title": "Update the SEO canonical URL generation so canonical links do not include query strings or hashes, and prefer a stable canonical base using the configured domain (siteConfig.displayDomain) combined with the current pathname.",
-      "reqIds": [
-        "REQ-4"
-      ],
-      "version": 1
-    },
-    {
-      "id": "feature-add-an-on-site-google-indexing-checklist-section-to-the-contact-page-that-provides-step-by-step-guidance-in-english-for-verifying-google-search-console-using-the-existing-verification-file-and-submitting-the-sitemap-url-including-displaying-the-exact-sitemap-url-and-verification-file-path",
-      "title": "Add an on-site “Google Indexing Checklist” section to the Contact page that provides step-by-step guidance (in English) for verifying Google Search Console using the existing verification file and submitting the sitemap URL, including displaying the exact sitemap URL and verification file path.",
-      "reqIds": [
-        "REQ-5"
       ],
       "version": 1
     }
@@ -50,18 +23,32 @@
   "new_feature_requests": [
     {
       "id": "AR-1",
-      "summary": "Publish the app/site to the App Market (create listing using provided public description).",
+      "summary": "Connect custom domain jpdigitalmarketing.net (both apex and www) via iFreeDomains DNS records",
+      "reqIds": [],
+      "status": "in_progress"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Connect additional domain jpdigitalmarketingropar.com to the website (registrar/DNS details needed)",
+      "reqIds": [],
+      "status": "blocked"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Add a photo with a description to the website (needs image file and desired caption/placement)",
       "reqIds": [],
       "status": "pending"
     },
     {
-      "id": "AR-2",
-      "summary": "Provide steps to get the site indexed by Google faster and improve search appearance (basic SEO/indexing guidance).",
-      "reqIds": [],
+      "id": "AR-4",
+      "summary": "Add the two user-uploaded images (DSC002841-removebg-preview-3.png and DSC002841-removebg-preview-4.png) to the frontend as publicly served static assets under `frontend/public/assets/generated/` and ensure they can be loaded directly via the browser at `/assets/generated/<filename>`.",
+      "reqIds": [
+        "REQ-1"
+      ],
       "status": "pending"
     }
   ],
-  "projectName": "Finalize App Market listing metadata and improve Google indexing readiness",
+  "projectName": "Add uploaded founder photo(s) with description to website",
   "clarification_mode": "instant",
   "clarification_rounds": 0
 }

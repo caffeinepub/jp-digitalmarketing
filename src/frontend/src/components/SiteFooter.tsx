@@ -1,12 +1,8 @@
 import { Link } from '@tanstack/react-router';
-import { Mail, Phone, MapPin, FileCheck } from 'lucide-react';
-import { publishedDownload } from '@/config/publishedDownload';
-import { useStaticAssetAvailable } from '@/hooks/useStaticAssetAvailable';
+import { Mail, Phone, MapPin } from 'lucide-react';
 
 export default function SiteFooter() {
   const currentYear = new Date().getFullYear();
-
-  const { isAvailable: isVerificationFileAvailable } = useStaticAssetAvailable(publishedDownload.path);
 
   return (
     <footer className="border-t border-border/40 bg-muted/30">
@@ -45,16 +41,9 @@ export default function SiteFooter() {
               <Link to="/contact" className="text-sm text-muted-foreground hover:text-primary transition-colors">
                 Contact
               </Link>
-              {isVerificationFileAvailable && (
-                <a 
-                  href={publishedDownload.path}
-                  className="text-sm text-muted-foreground hover:text-primary transition-colors inline-flex items-center gap-1.5"
-                  title={publishedDownload.description}
-                >
-                  <FileCheck className="h-3.5 w-3.5" />
-                  {publishedDownload.label}
-                </a>
-              )}
+              <Link to="/seo" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                SEO Test Page
+              </Link>
             </nav>
           </div>
 
@@ -93,9 +82,16 @@ export default function SiteFooter() {
         </div>
 
         <div className="mt-12 border-t border-border/40 pt-8">
-          <p className="text-sm text-muted-foreground text-center">
-            © {currentYear} Jp Digitalmarketing. All rights reserved.
-          </p>
+          <div className="flex flex-col items-center gap-4">
+            <p className="text-sm text-muted-foreground text-center">
+              © {currentYear} Jp Digitalmarketing. All rights reserved.
+            </p>
+            <p className="text-xs text-muted-foreground/60">
+              <a href="/this-page-does-not-exist" className="hover:text-destructive transition-colors">
+                Broken link test
+              </a>
+            </p>
+          </div>
         </div>
       </div>
     </footer>

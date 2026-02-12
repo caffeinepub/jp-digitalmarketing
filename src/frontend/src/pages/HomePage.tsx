@@ -66,7 +66,7 @@ export default function HomePage() {
               <img
                 src="/assets/generated/hero-banner.dim_1600x900.png"
                 alt="Digital marketing strategy visualization showing growth charts and social media engagement metrics"
-                className="rounded-lg shadow-2xl"
+                className="rounded-lg shadow-2xl border border-border/50 img-smooth hover:shadow-[0_20px_50px_rgba(0,0,0,0.15)] transition-shadow duration-300"
               />
             </div>
           </div>
@@ -79,14 +79,14 @@ export default function HomePage() {
           <div className="text-center space-y-4 mb-16">
             <h2 className="font-display">Why Choose Jp Digitalmarketing</h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              We combine creativity, technology, and strategic thinking to deliver exceptional results that move your business forward.
+              We combine creativity, technology, and strategic thinking to deliver exceptional results that move your business forward. Learn more about <Link to="/services" className="text-primary hover:underline">our comprehensive services</Link> or <Link to="/contact" className="text-primary hover:underline">get in touch for a consultation</Link>.
             </p>
           </div>
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
             {features.map((feature, index) => (
-              <Card key={index} className="border-2 hover:border-primary/50 transition-colors">
+              <Card key={index} className="border-2 border-border/80 hover:border-primary/50 hover:shadow-xl transition-all duration-300">
                 <CardHeader>
-                  <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
+                  <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 shadow-md">
                     <feature.icon className="h-6 w-6 text-primary" />
                   </div>
                   <CardTitle className="text-xl">{feature.title}</CardTitle>
@@ -110,12 +110,14 @@ export default function HomePage() {
             </p>
           </div>
           <div className="grid gap-8 md:grid-cols-3">
-            <Card className="overflow-hidden">
-              <img
-                src="/assets/generated/service-seo.dim_800x600.png"
-                alt="SEO optimization concept showing search rankings and keyword analysis"
-                className="w-full h-48 object-cover"
-              />
+            <Card className="overflow-hidden border-2 border-border/80 hover:border-primary/40 hover:shadow-xl transition-all duration-300">
+              <div className="relative overflow-hidden">
+                <img
+                  src="/assets/generated/service-seo.dim_800x600.png"
+                  alt="SEO optimization concept showing search rankings and keyword analysis"
+                  className="w-full h-48 object-cover img-smooth hover:scale-105 transition-transform duration-300"
+                />
+              </div>
               <CardHeader>
                 <CardTitle>SEO Optimization</CardTitle>
                 <CardDescription>
@@ -123,12 +125,14 @@ export default function HomePage() {
                 </CardDescription>
               </CardHeader>
             </Card>
-            <Card className="overflow-hidden">
-              <img
-                src="/assets/generated/service-social.dim_800x600.png"
-                alt="Social media marketing concept with engagement metrics and platform icons"
-                className="w-full h-48 object-cover"
-              />
+            <Card className="overflow-hidden border-2 border-border/80 hover:border-primary/40 hover:shadow-xl transition-all duration-300">
+              <div className="relative overflow-hidden">
+                <img
+                  src="/assets/generated/service-social.dim_800x600.png"
+                  alt="Social media marketing concept with engagement metrics and platform icons"
+                  className="w-full h-48 object-cover img-smooth hover:scale-105 transition-transform duration-300"
+                />
+              </div>
               <CardHeader>
                 <CardTitle>Social Media Marketing</CardTitle>
                 <CardDescription>
@@ -136,12 +140,14 @@ export default function HomePage() {
                 </CardDescription>
               </CardHeader>
             </Card>
-            <Card className="overflow-hidden">
-              <img
-                src="/assets/generated/service-ads.dim_800x600.png"
-                alt="Performance analytics dashboard showing campaign metrics and ROI data"
-                className="w-full h-48 object-cover"
-              />
+            <Card className="overflow-hidden border-2 border-border/80 hover:border-primary/40 hover:shadow-xl transition-all duration-300">
+              <div className="relative overflow-hidden">
+                <img
+                  src="/assets/generated/service-ads.dim_800x600.png"
+                  alt="Performance analytics dashboard showing campaign metrics and ROI data"
+                  className="w-full h-48 object-cover img-smooth hover:scale-105 transition-transform duration-300"
+                />
+              </div>
               <CardHeader>
                 <CardTitle>Performance Analytics</CardTitle>
                 <CardDescription>
@@ -163,19 +169,19 @@ export default function HomePage() {
       {/* CTA Section */}
       <section className="py-20 md:py-28">
         <div className="container">
-          <Card className="border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-primary/10">
+          <Card className="border-2 border-primary/30 bg-gradient-to-br from-primary/5 to-primary/10 shadow-xl">
             <CardHeader className="text-center space-y-4 pb-8">
               <CardTitle className="text-3xl md:text-4xl font-display">
-                Ready to Accelerate Your Growth?
+                Ready to Grow Your Business?
               </CardTitle>
               <CardDescription className="text-lg max-w-2xl mx-auto">
-                Let's discuss how our digital marketing expertise can help you achieve your business objectives. Get in touch today for a consultation.
+                Let's discuss how our digital marketing expertise can help you achieve your business goals. Get started with a free consultation today.
               </CardDescription>
             </CardHeader>
             <CardContent className="flex justify-center pb-8">
               <Button asChild size="lg" className="shadow-glow-sm hover:shadow-glow-md transition-shadow">
                 <Link to="/contact">
-                  Start Your Journey <ArrowRight className="ml-2 h-4 w-4" />
+                  Get Your Free Consultation <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
             </CardContent>

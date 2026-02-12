@@ -13,6 +13,7 @@ export default function SiteHeader() {
     { href: '/services', label: 'Services' },
     { href: '/about', label: 'About' },
     { href: '/contact', label: 'Contact' },
+    { href: '/seo', label: 'SEO Test' },
   ];
 
   const handleNavigation = (href: string) => {
@@ -80,4 +81,3 @@ export default function SiteHeader() {
     </header>
   );
 }
-

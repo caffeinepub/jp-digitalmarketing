@@ -1,7 +1,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Link } from '@tanstack/react-router';
-import { Award, Heart, Lightbulb, Target, ArrowRight } from 'lucide-react';
+import { Target, Heart, Lightbulb, TrendingUp, ArrowRight } from 'lucide-react';
 import Seo from '../components/Seo';
 
 export default function AboutPage() {
@@ -9,114 +9,163 @@ export default function AboutPage() {
     {
       icon: Target,
       title: 'Results-Driven',
-      description: 'We focus on delivering measurable outcomes that directly impact your bottom line and business growth.',
+      description: 'We focus on measurable outcomes that directly impact your bottom line and business growth.',
     },
     {
       icon: Heart,
       title: 'Client-Centric',
-      description: 'Your success is our success. We build lasting partnerships based on trust, transparency, and mutual growth.',
+      description: 'Your success is our success. We build lasting partnerships based on trust and transparency.',
     },
     {
       icon: Lightbulb,
-      title: 'Innovation First',
-      description: 'We stay ahead of digital trends and leverage cutting-edge strategies to keep you competitive.',
+      title: 'Innovation',
+      description: 'We stay ahead of digital trends to bring you cutting-edge strategies and solutions.',
     },
     {
-      icon: Award,
-      title: 'Excellence Always',
-      description: 'We maintain the highest standards in everything we do, from strategy to execution and reporting.',
+      icon: TrendingUp,
+      title: 'Continuous Growth',
+      description: 'We believe in constant improvement, both for our clients and our own expertise.',
     },
   ];
 
-  const process = [
+  const processSteps = [
     {
-      step: '01',
+      number: '01',
       title: 'Discovery & Analysis',
-      description: 'We begin by understanding your business, goals, target audience, and competitive landscape through comprehensive research and analysis.',
+      description: 'We start by understanding your business, goals, and target audience through comprehensive research and analysis.',
     },
     {
-      step: '02',
+      number: '02',
       title: 'Strategy Development',
-      description: 'Based on our findings, we craft a customized digital marketing strategy aligned with your objectives and budget.',
+      description: 'Based on our findings, we create a customized digital marketing strategy tailored to your unique needs.',
     },
     {
-      step: '03',
+      number: '03',
       title: 'Implementation',
-      description: 'Our team executes the strategy with precision, launching campaigns and optimizing channels for maximum impact.',
+      description: 'Our team executes the strategy with precision, leveraging best practices and proven techniques.',
     },
     {
-      step: '04',
-      title: 'Monitoring & Optimization',
-      description: 'We continuously track performance, analyze data, and refine our approach to ensure sustained growth and ROI.',
+      number: '04',
+      title: 'Optimization & Reporting',
+      description: 'We continuously monitor performance, optimize campaigns, and provide transparent reporting on results.',
     },
   ];
 
   return (
     <>
       <Seo
-        title="About Jp Digitalmarketing - Our Story & Approach"
-        description="Learn about Jp Digitalmarketing and our founder Jigyasa Panwar. Discover our mission to help businesses succeed through innovative, data-driven digital marketing strategies."
-        keywords="about Jp Digitalmarketing, Jigyasa Panwar, digital marketing agency, Ropar Punjab, marketing expertise"
+        title="About Jp Digitalmarketing - Our Story & Mission"
+        description="Learn about Jp Digitalmarketing and founder Jigyasa Panwar. Discover our mission to empower businesses with data-driven digital marketing strategies that deliver measurable results."
+        keywords="about Jp Digitalmarketing, Jigyasa Panwar, digital marketing agency, our mission, our values"
       />
 
       {/* Hero Section */}
-      <section className="bg-gradient-to-b from-background to-muted/30 py-16 md:py-24">
+      <section className="relative overflow-hidden bg-gradient-to-b from-background to-muted/30 py-20 md:py-28">
         <div className="container">
           <div className="max-w-3xl mx-auto text-center space-y-6">
             <h1 className="font-display">
               Empowering Businesses Through Digital Excellence
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground">
-              At Jp Digitalmarketing, we believe every business deserves a powerful digital presence. We're passionate about helping brands connect with their audience and achieve remarkable growth.
+              At Jp Digitalmarketing, we believe every business deserves a powerful digital presence that drives real growth and lasting success. Learn more about <a href="https://www.digitalmarketinginstitute.com/blog/what-is-digital-marketing" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">digital marketing fundamentals</a> and how they can transform your business.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Story Section */}
-      <section className="py-16 md:py-24">
+      {/* Our Story */}
+      <section className="py-20 md:py-28">
         <div className="container">
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-center">
             <div className="space-y-6">
-              <h2 className="font-display">Our Story</h2>
+              <h2 className="font-display text-3xl md:text-4xl">Our Story</h2>
               <div className="space-y-4 text-muted-foreground">
-                <p className="text-lg">
-                  Founded by Jigyasa Panwar, Jp Digitalmarketing was born from a vision to bridge the gap between businesses and their digital potential. With years of experience in the digital marketing landscape, we've helped countless businesses transform their online presence and achieve sustainable growth.
+                <p>
+                  Founded by Jigyasa Panwar, Jp Digitalmarketing was born from a passion for helping businesses navigate the complex world of digital marketing. With years of experience in the industry, Jigyasa recognized that many businesses struggle to achieve meaningful results from their online efforts.
                 </p>
-                <p className="text-lg">
-                  Based in Ropar, Punjab, we serve clients across India and beyond, bringing a unique blend of local insight and global digital marketing expertise. Our approach combines creativity with data-driven strategies to deliver results that matter.
+                <p>
+                  Our mission is simple: to bridge the gap between traditional business practices and modern digital strategies. We combine data-driven insights with creative thinking to deliver campaigns that not only look great but also drive measurable business growth.
                 </p>
-                <p className="text-lg">
-                  What sets us apart is our commitment to understanding each client's unique challenges and opportunities. We don't believe in one-size-fits-all solutions. Instead, we craft personalized strategies that align with your specific goals and market dynamics.
+                <p>
+                  Today, we serve businesses across various industries, helping them build stronger online presences, connect with their target audiences, and achieve their growth objectives through strategic digital marketing.
                 </p>
               </div>
             </div>
             <div className="relative">
               <img
                 src="/assets/generated/hero-banner.dim_1600x900.png"
-                alt="Jp Digitalmarketing team collaboration and strategic planning session"
-                className="rounded-lg shadow-xl"
+                alt="Jp Digitalmarketing team collaboration and strategy planning session"
+                className="rounded-lg shadow-2xl border border-border/50 img-smooth"
               />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Values Section */}
-      <section className="py-16 md:py-24 bg-muted/30">
+      {/* Founder Profile */}
+      <section className="py-20 md:py-28 bg-muted/30">
+        <div className="container">
+          <div className="max-w-4xl mx-auto">
+            <Card className="border-2 border-border/80 shadow-xl">
+              <CardHeader className="text-center pb-6">
+                <CardTitle className="text-3xl font-display">Meet Our Founder</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid gap-8 md:grid-cols-[300px_1fr] items-start">
+                  {/* Founder Photo */}
+                  <div className="mx-auto md:mx-0">
+                    <div className="relative w-full max-w-[300px] aspect-[3/4] overflow-hidden rounded-xl shadow-2xl border-2 border-border/60 bg-gradient-to-br from-muted/50 to-muted/20">
+                      <img
+                        src="/assets/generated/DSC002841-removebg-preview-3.png"
+                        alt="Jigyasa Panwar, Founder of Jp Digitalmarketing"
+                        className="w-full h-full object-contain object-center img-smooth"
+                      />
+                    </div>
+                    <p className="text-sm text-center text-muted-foreground mt-3 italic">
+                      Jigyasa Panwar – Founder & Digital Marketing Strategist
+                    </p>
+                  </div>
+
+                  {/* Founder Bio */}
+                  <div className="space-y-6">
+                    <div className="text-center md:text-left space-y-2">
+                      <h3 className="text-2xl font-semibold">Jigyasa Panwar</h3>
+                      <p className="text-muted-foreground">Founder & Digital Marketing Strategist</p>
+                    </div>
+                    <div className="space-y-4 text-muted-foreground">
+                      <p>
+                        Jigyasa Panwar is a passionate digital marketing professional with a proven track record of helping businesses achieve their online goals. With expertise spanning SEO, social media marketing, content strategy, and analytics, Jigyasa brings a holistic approach to every client engagement.
+                      </p>
+                      <p>
+                        Based in Ropar, Punjab, Jigyasa founded Jp Digitalmarketing to provide businesses with accessible, results-oriented digital marketing services. Her commitment to continuous learning and staying ahead of industry trends ensures that clients benefit from the latest strategies and best practices.
+                      </p>
+                      <p>
+                        When not crafting digital strategies, Jigyasa enjoys mentoring aspiring marketers and contributing to the local business community.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Core Values */}
+      <section className="py-20 md:py-28">
         <div className="container">
           <div className="text-center space-y-4 mb-16">
             <h2 className="font-display">Our Core Values</h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              These principles guide everything we do and shape how we work with our clients.
+              These principles guide everything we do and shape how we serve our clients.
             </p>
           </div>
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
             {values.map((value, index) => (
-              <Card key={index} className="border-2 text-center">
+              <Card key={index} className="border-2 border-border/80 hover:border-primary/50 hover:shadow-xl transition-all duration-300">
                 <CardHeader>
-                  <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-lg bg-primary/10 mx-auto">
-                    <value.icon className="h-7 w-7 text-primary" />
+                  <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 shadow-md">
+                    <value.icon className="h-6 w-6 text-primary" />
                   </div>
                   <CardTitle className="text-xl">{value.title}</CardTitle>
                 </CardHeader>
@@ -129,25 +178,27 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Process Section */}
-      <section className="py-16 md:py-24">
+      {/* Our Process */}
+      <section className="py-20 md:py-28 bg-muted/30">
         <div className="container">
           <div className="text-center space-y-4 mb-16">
             <h2 className="font-display">Our Process</h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              A proven methodology that ensures consistent results and continuous improvement.
+              A proven methodology that delivers consistent results for our clients.
             </p>
           </div>
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-            {process.map((item, index) => (
+            {processSteps.map((step, index) => (
               <div key={index} className="relative">
                 <div className="space-y-4">
-                  <div className="text-5xl font-bold text-primary/20">{item.step}</div>
-                  <h3 className="text-xl font-semibold">{item.title}</h3>
-                  <p className="text-muted-foreground">{item.description}</p>
+                  <div className="text-5xl font-bold text-primary/20">{step.number}</div>
+                  <h3 className="text-xl font-semibold">{step.title}</h3>
+                  <p className="text-muted-foreground">{step.description}</p>
                 </div>
-                {index < process.length - 1 && (
-                  <div className="hidden lg:block absolute top-8 -right-4 w-8 h-0.5 bg-primary/20" />
+                {index < processSteps.length - 1 && (
+                  <div className="hidden lg:block absolute top-8 -right-4 w-8">
+                    <ArrowRight className="h-6 w-6 text-primary/30" />
+                  </div>
                 )}
               </div>
             ))}
@@ -155,47 +206,22 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Team Section */}
-      <section className="py-16 md:py-24 bg-muted/30">
-        <div className="container">
-          <div className="max-w-3xl mx-auto text-center space-y-6">
-            <h2 className="font-display">Meet Our Founder</h2>
-            <Card className="border-2">
-              <CardHeader className="space-y-4">
-                <CardTitle className="text-2xl">Jigyasa Panwar</CardTitle>
-                <CardDescription className="text-base">
-                  Founder & Digital Marketing Strategist
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4 text-muted-foreground">
-                <p className="text-lg">
-                  With a passion for digital innovation and a deep understanding of marketing dynamics, Jigyasa founded Jp Digitalmarketing to help businesses unlock their full potential in the digital space.
-                </p>
-                <p className="text-lg">
-                  Her expertise spans SEO, social media marketing, content strategy, and performance analytics. She believes in building authentic connections between brands and their audiences through strategic, data-informed campaigns.
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
       {/* CTA Section */}
-      <section className="py-16 md:py-24">
+      <section className="py-20 md:py-28">
         <div className="container">
-          <Card className="border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-primary/10">
+          <Card className="border-2 border-primary/30 bg-gradient-to-br from-primary/5 to-primary/10 shadow-xl">
             <CardHeader className="text-center space-y-4 pb-8">
               <CardTitle className="text-3xl md:text-4xl font-display">
-                Ready to Work Together?
+                Let's Work Together
               </CardTitle>
               <CardDescription className="text-lg max-w-2xl mx-auto">
-                Let's discuss how we can help your business achieve its digital marketing goals. Get in touch today.
+                Ready to take your digital marketing to the next level? We'd love to hear about your business and explore how we can help you achieve your goals.
               </CardDescription>
             </CardHeader>
             <CardContent className="flex justify-center pb-8">
               <Button asChild size="lg" className="shadow-glow-sm hover:shadow-glow-md transition-shadow">
                 <Link to="/contact">
-                  Contact Us <ArrowRight className="ml-2 h-4 w-4" />
+                  Get in Touch <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
             </CardContent>
@@ -205,4 +231,3 @@ export default function AboutPage() {
     </>
   );
 }
-

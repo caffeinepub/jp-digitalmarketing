@@ -1,134 +1,65 @@
 {
   "kind": "build_request",
-  "title": "Finalize App Market listing metadata and improve Google indexing readiness",
-  "priority": "normal",
+  "title": "Add uploaded founder photo(s) with description to website",
+  "priority": "high",
   "requirements": [
     {
       "id": "REQ-1",
-      "text": "Create and store App Market listing metadata for this app using the approved one-sentence public description: \"We deliver professional digital marketing services that help businesses grow through SEO, social media, content, and online advertising.\" The metadata must be easy to reuse for the App Market publishing workflow (e.g., a dedicated config/data file in the frontend) and must not change the existing site functionality.",
+      "text": "Add the two user-uploaded images (DSC002841-removebg-preview-3.png and DSC002841-removebg-preview-4.png) to the frontend as publicly served static assets under `frontend/public/assets/generated/` and ensure they can be loaded directly via the browser at `/assets/generated/<filename>`.",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-16",
-          "msg-19"
+          "msg-1"
         ],
         "quotes": [
-          "We deliver professional digital marketing services that help businesses grow through SEO, social media, content, and online advertising.",
-          "I m ready"
+          "also add this photo with description on my website"
         ]
       },
       "acceptanceCriteria": [
-        "A single source-of-truth file exists in the frontend codebase containing the App Market public description exactly as approved by the user.",
-        "The App Market metadata is not duplicated across multiple files (the description is referenced from the new single source of truth).",
-        "No existing pages regress (home/services/about/contact still render)."
+        "Both images exist in `frontend/public/assets/generated/` with the exact filenames: `DSC002841-removebg-preview-3.png` and `DSC002841-removebg-preview-4.png`.",
+        "Visiting `/assets/generated/DSC002841-removebg-preview-3.png` returns the image (HTTP 200) in a deployed build.",
+        "Visiting `/assets/generated/DSC002841-removebg-preview-4.png` returns the image (HTTP 200) in a deployed build."
       ]
     },
     {
       "id": "REQ-2",
-      "text": "Add a publicly accessible XML sitemap at /sitemap.xml that includes the current public routes: /, /services, /about, /contact, using the canonical base domain from site configuration (siteConfig.displayDomain) to build absolute URLs.",
+      "text": "Update the About page founder profile section (`frontend/src/pages/AboutPage.tsx`) to display one of the uploaded images as the founder portrait and add a short descriptive caption directly beneath the image (user-facing text must be in English).",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-6",
-          "msg-7",
-          "msg-19"
+          "msg-1"
         ],
         "quotes": [
-          "Speed up getting your site indexed on Google",
-          "Improve how it appears in search results (SEO)",
-          "I m ready"
+          "also add this photo with description on my website"
         ]
       },
       "acceptanceCriteria": [
-        "/sitemap.xml is served as a static file from the frontend and contains absolute URLs for /, /services, /about, and /contact.",
-        "The sitemap URLs use the configured domain (siteConfig.displayDomain) as the base rather than whatever host the browser is currently on.",
-        "The sitemap is valid XML (passes basic XML parsing)."
-      ]
-    },
-    {
-      "id": "REQ-3",
-      "text": "Add a robots.txt at /robots.txt that allows crawling and references the sitemap location (Sitemap: <absolute-url>/sitemap.xml) using the configured domain as the base.",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-6",
-          "msg-7"
-        ],
-        "quotes": [
-          "Speed up getting your site indexed on Google",
-          "Improve how it appears in search results (SEO)"
-        ]
-      },
-      "acceptanceCriteria": [
-        "/robots.txt is served as a static file from the frontend.",
-        "robots.txt includes rules that allow crawling for user agents and includes a Sitemap directive pointing to the absolute sitemap URL.",
-        "The Sitemap directive uses the configured domain as the base."
-      ]
-    },
-    {
-      "id": "REQ-4",
-      "text": "Update the SEO canonical URL generation so canonical links do not include query strings or hashes, and prefer a stable canonical base using the configured domain (siteConfig.displayDomain) combined with the current pathname.",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-6",
-          "msg-7"
-        ],
-        "quotes": [
-          "Speed up getting your site indexed on Google",
-          "Improve how it appears in search results (SEO)"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Canonical URLs generated by the Seo component do not contain '?' or '#' fragments.",
-        "Canonical URLs use a stable base derived from siteConfig.displayDomain (not raw window.location.href) and append the current pathname.",
-        "Open Graph og:url matches the canonical URL."
-      ]
-    },
-    {
-      "id": "REQ-5",
-      "text": "Add an on-site “Google Indexing Checklist” section to the Contact page that provides step-by-step guidance (in English) for verifying Google Search Console using the existing verification file and submitting the sitemap URL, including displaying the exact sitemap URL and verification file path.",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-6",
-          "msg-10",
-          "msg-19"
-        ],
-        "quotes": [
-          "Speed up getting your site indexed on Google",
-          "Both of those",
-          "I m ready"
-        ]
-      },
-      "acceptanceCriteria": [
-        "The Contact page includes a clearly labeled checklist section with steps for: (1) opening Google Search Console, (2) confirming the verification file path, and (3) submitting the sitemap URL.",
-        "The checklist displays the verification file path exactly as currently configured (/google97dfc61df8af26fb.html).",
-        "The checklist displays the sitemap URL that corresponds to the configured domain and /sitemap.xml.",
-        "All user-facing text added is in English."
+        "The founder portrait rendered on `/about` uses one of the uploaded images from `/assets/generated/DSC002841-removebg-preview-3.png` or `/assets/generated/DSC002841-removebg-preview-4.png`.",
+        "A visible caption/description in English is displayed directly beneath the founder image on the About page.",
+        "The image remains constrained to the existing 3:4 portrait container and does not overflow or distort the layout on mobile and desktop."
       ]
     }
   ],
   "constraints": [
-    "Backend must remain a single Motoko actor (no additional backend services).",
-    "Do not edit files under frontend/src/components/ui, frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx (immutable paths).",
-    "Keep the existing Google Search Console verification file at frontend/public/google97dfc61df8af26fb.html intact and accessible."
+    "Do not modify files under `frontend/src/components/ui` (read-only components must be composed, not edited).",
+    "Backend must remain single-actor; no new backend canisters/services.",
+    "Use English for any user-facing text added as part of the photo description."
   ],
   "nonGoals": [
-    "Guaranteeing Google Search ranking position or speed of ranking improvements (indexing and ranking are controlled by Google).",
-    "Adding third-party analytics, tag managers, or external SEO services integrations.",
-    "Implementing a backend-powered CMS or database for SEO content."
+    "Implementing DNS/domain connection changes for jpdigitalmarketing.net or jpdigitalmarketingropar.com.",
+    "Adding new authentication, admin panels, or CMS features for managing images.",
+    "Changing overall site structure/routes beyond placing the photo and description."
   ],
   "imageRequirements": {
     "required": [],
-    "edits": []
+    "edits": [
+      "Replace the current founder portrait image using the newly uploaded photo while preserving 3:4 framing and exporting at exactly 900×1200 (founder-photo-cropped.dim_900x1200.png > founder-photo-cropped.dim_900x1200.png)"
+    ]
   },
   "userProfileUpdate": {
     "goalsToAdd": [],
     "goalsToRemove": [],
-    "preferencesToAdd": [
-      "Use English for user-facing text."
-    ],
+    "preferencesToAdd": [],
     "preferencesToRemove": [],
     "miscToAdd": [],
     "miscToRemove": [],

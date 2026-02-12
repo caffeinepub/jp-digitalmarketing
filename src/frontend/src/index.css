@@ -96,3 +96,11 @@
     }
 }
 
+@layer utilities {
+    /* Smooth high-quality rendering for portraits and professional photos */
+    .img-smooth {
+        image-rendering: auto;
+        image-rendering: smooth;
+    }
+}
+
