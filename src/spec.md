@@ -1,11 +1,11 @@
 # Specification
 
 ## Summary
-**Goal:** Add the user-uploaded founder photo(s) to the site and display a founder portrait with an English caption on the About page.
+**Goal:** Remove the girl’s photo from the Home page hero section and stop using it as the Home page social preview image.
 
 **Planned changes:**
-- Add the two uploaded images to `frontend/public/assets/generated/` so they are publicly accessible at `/assets/generated/DSC002841-removebg-preview-3.png` and `/assets/generated/DSC002841-removebg-preview-4.png`.
-- Update `frontend/src/pages/AboutPage.tsx` to use one of the uploaded images as the founder portrait and render a short English caption directly beneath it.
-- Ensure the founder image stays within the existing 3:4 portrait container without overflow or distortion on mobile and desktop.
+- Update the Home page hero section to no longer render the image at `/assets/generated/DSC002841-removebg-preview-7.png`, and adjust the layout so it remains responsive and visually balanced without an empty/broken column.
+- Remove any hero-section alt text or visible content that references the removed photo.
+- Update the Home page SEO configuration so it no longer sets/passes `ogImage="/assets/generated/DSC002841-removebg-preview-7.png"` while keeping existing title/description/keywords unchanged.
 
-**User-visible outcome:** Visitors to the About page see an updated founder portrait (from the newly uploaded photo) with a short English description beneath it, and the image URLs are directly accessible under `/assets/generated/`.
+**User-visible outcome:** The Home page hero no longer shows the girl’s image and the page layout remains clean on mobile/desktop; sharing the Home page no longer uses that image as the social preview.

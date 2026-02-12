@@ -1,69 +1,55 @@
 {
   "kind": "build_request",
-  "title": "Add uploaded founder photo(s) with description to website",
-  "priority": "high",
+  "title": "Remove the girl’s hero photo from the Home page",
+  "priority": "normal",
   "requirements": [
     {
       "id": "REQ-1",
-      "text": "Add the two user-uploaded images (DSC002841-removebg-preview-3.png and DSC002841-removebg-preview-4.png) to the frontend as publicly served static assets under `frontend/public/assets/generated/` and ensure they can be loaded directly via the browser at `/assets/generated/<filename>`.",
+      "text": "Remove the girl’s photo from the Home page hero section so it is no longer rendered on the homepage.",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-1"
+          "msg-4"
         ],
         "quotes": [
-          "also add this photo with description on my website"
+          "plz remove the girl's photo"
         ]
       },
       "acceptanceCriteria": [
-        "Both images exist in `frontend/public/assets/generated/` with the exact filenames: `DSC002841-removebg-preview-3.png` and `DSC002841-removebg-preview-4.png`.",
-        "Visiting `/assets/generated/DSC002841-removebg-preview-3.png` returns the image (HTTP 200) in a deployed build.",
-        "Visiting `/assets/generated/DSC002841-removebg-preview-4.png` returns the image (HTTP 200) in a deployed build."
+        "The Home page no longer renders the image at src \"/assets/generated/DSC002841-removebg-preview-7.png\" in the hero section.",
+        "The hero section layout remains responsive and visually balanced on mobile and desktop after removing the image (no awkward empty right column or broken spacing).",
+        "No remaining hero-section alt text or visible content references the removed photo."
       ]
     },
     {
       "id": "REQ-2",
-      "text": "Update the About page founder profile section (`frontend/src/pages/AboutPage.tsx`) to display one of the uploaded images as the founder portrait and add a short descriptive caption directly beneath the image (user-facing text must be in English).",
+      "text": "Stop using the removed photo as the Home page social preview (Open Graph/Twitter) image by updating the Home page SEO configuration so it does not set ogImage to \"/assets/generated/DSC002841-removebg-preview-7.png\".",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-1"
+          "msg-4"
         ],
         "quotes": [
-          "also add this photo with description on my website"
+          "plz remove the girl's photo"
         ]
       },
       "acceptanceCriteria": [
-        "The founder portrait rendered on `/about` uses one of the uploaded images from `/assets/generated/DSC002841-removebg-preview-3.png` or `/assets/generated/DSC002841-removebg-preview-4.png`.",
-        "A visible caption/description in English is displayed directly beneath the founder image on the About page.",
-        "The image remains constrained to the existing 3:4 portrait container and does not overflow or distort the layout on mobile and desktop."
+        "HomePage does not pass ogImage=\"/assets/generated/DSC002841-removebg-preview-7.png\" to the Seo component anymore.",
+        "The Home page continues to set title/description/keywords as before, with no site-wide SEO behavior changes beyond the Home page ogImage value."
       ]
     }
   ],
   "constraints": [
-    "Do not modify files under `frontend/src/components/ui` (read-only components must be composed, not edited).",
-    "Backend must remain single-actor; no new backend canisters/services.",
-    "Use English for any user-facing text added as part of the photo description."
+    "Do not modify any files under frontend/src/components/ui (Shadcn components).",
+    "Do not edit frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, or frontend/src/main.tsx (immutable paths).",
+    "Backend must remain single-actor; no new backend canisters/services."
   ],
   "nonGoals": [
-    "Implementing DNS/domain connection changes for jpdigitalmarketing.net or jpdigitalmarketingropar.com.",
-    "Adding new authentication, admin panels, or CMS features for managing images.",
-    "Changing overall site structure/routes beyond placing the photo and description."
+    "Deleting the static asset file from frontend/public/assets/generated (only removing it from display/use).",
+    "Changing non-Home-page images (e.g., service images) or other pages unless required to remove the Home page hero photo usage."
   ],
   "imageRequirements": {
     "required": [],
-    "edits": [
-      "Replace the current founder portrait image using the newly uploaded photo while preserving 3:4 framing and exporting at exactly 900×1200 (founder-photo-cropped.dim_900x1200.png > founder-photo-cropped.dim_900x1200.png)"
-    ]
-  },
-  "userProfileUpdate": {
-    "goalsToAdd": [],
-    "goalsToRemove": [],
-    "preferencesToAdd": [],
-    "preferencesToRemove": [],
-    "miscToAdd": [],
-    "miscToRemove": [],
-    "fieldsToSet": {},
-    "fieldsToDelete": []
+    "edits": []
   }
 }

@@ -1,19 +1,22 @@
 {
   "schemaVersion": "1.0.0",
   "projectStateVersion": 3,
-  "summary": "Website deployment project including domain connection (jpdigitalmarketing.net) and content updates (adding a photo with description).",
-  "architectural_notes": [
-    "Domain jpdigitalmarketing.net to be connected via iFreeDomains using: A record @ -> 800a7-aqaaa-aaaal-qabfq-cai.icp0.io and CNAME www -> jpdigitalmarketing.net"
-  ],
-  "known_issues": [
-    "Photo to add was not provided in the conversation (no image/attachment/URL), so content update is blocked pending the actual photo and description details."
-  ],
+  "summary": "New project",
+  "architectural_notes": [],
+  "known_issues": [],
   "isFixRequest": false,
-  "imageRequirements": "## Edit Images\n- Replace the current founder portrait image using the newly uploaded photo while preserving 3:4 framing and exporting at exactly 900×1200 (founder-photo-cropped.dim_900x1200.png > founder-photo-cropped.dim_900x1200.png)",
   "existing_features": [
     {
-      "id": "feature-update-the-about-page-founder-profile-section-frontend-src-pages-aboutpage-tsx-to-display-one-of-the-uploaded-images-as-the-founder-portrait-and-add-a-short-descriptive-caption-directly-beneath-the-image-user-facing-text-must-be-in-english",
-      "title": "Update the About page founder profile section (`frontend/src/pages/AboutPage.tsx`) to display one of the uploaded images as the founder portrait and add a short descriptive caption directly beneath the image (user-facing text must be in English).",
+      "id": "feature-remove-the-girl-s-photo-from-the-home-page-hero-section-so-it-is-no-longer-rendered-on-the-homepage",
+      "title": "Remove the girl’s photo from the Home page hero section so it is no longer rendered on the homepage.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-stop-using-the-removed-photo-as-the-home-page-social-preview-open-graph-twitter-image-by-updating-the-home-page-seo-configuration-so-it-does-not-set-ogimage-to-assets-generated-dsc002841-removebg-preview-7-png",
+      "title": "Stop using the removed photo as the Home page social preview (Open Graph/Twitter) image by updating the Home page SEO configuration so it does not set ogImage to \"/assets/generated/DSC002841-removebg-preview-7.png\".",
       "reqIds": [
         "REQ-2"
       ],
@@ -23,32 +26,13 @@
   "new_feature_requests": [
     {
       "id": "AR-1",
-      "summary": "Connect custom domain jpdigitalmarketing.net (both apex and www) via iFreeDomains DNS records",
+      "summary": "Remove the girl's (hero) photo from the homepage (currently loaded from /assets/generated/DSC002841-removebg-preview-7.png in HomePage.tsx).",
       "reqIds": [],
-      "status": "in_progress"
-    },
-    {
-      "id": "AR-2",
-      "summary": "Connect additional domain jpdigitalmarketingropar.com to the website (registrar/DNS details needed)",
-      "reqIds": [],
-      "status": "blocked"
-    },
-    {
-      "id": "AR-3",
-      "summary": "Add a photo with a description to the website (needs image file and desired caption/placement)",
-      "reqIds": [],
-      "status": "pending"
-    },
-    {
-      "id": "AR-4",
-      "summary": "Add the two user-uploaded images (DSC002841-removebg-preview-3.png and DSC002841-removebg-preview-4.png) to the frontend as publicly served static assets under `frontend/public/assets/generated/` and ensure they can be loaded directly via the browser at `/assets/generated/<filename>`.",
-      "reqIds": [
-        "REQ-1"
-      ],
       "status": "pending"
     }
   ],
-  "projectName": "Add uploaded founder photo(s) with description to website",
+  "gameProjectType": "none",
+  "projectName": "Remove the girl’s hero photo from the Home page",
   "clarification_mode": "instant",
   "clarification_rounds": 0
 }

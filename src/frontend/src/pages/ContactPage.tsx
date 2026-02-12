@@ -12,7 +12,9 @@ export default function ContactPage() {
   const { isAvailable: isSitemapAvailable, isChecking: isCheckingSitemap } = 
     useStaticAssetAvailable('/sitemap.xml');
   const { isAvailable: isFounderPhotoAvailable, isChecking: isCheckingFounderPhoto } = 
-    useStaticAssetAvailable('/assets/generated/founder-photo-cropped.dim_900x1200.png');
+    useStaticAssetAvailable('/assets/generated/founder-photo.dim_800x800.png');
+  const { isAvailable: isHeroBannerAvailable, isChecking: isCheckingHeroBanner } = 
+    useStaticAssetAvailable('/assets/generated/hero-banner.dim_1600x900.png');
 
   const verificationAssets = [
     {
@@ -32,12 +34,20 @@ export default function ContactPage() {
       description: 'Site structure map for search engines',
     },
     {
-      name: 'founder-photo-cropped.dim_900x1200.png',
-      path: '/assets/generated/founder-photo-cropped.dim_900x1200.png',
-      url: `https://${siteConfig.displayDomain}/assets/generated/founder-photo-cropped.dim_900x1200.png`,
+      name: 'founder-photo.dim_800x800.png',
+      path: '/assets/generated/founder-photo.dim_800x800.png',
+      url: `https://${siteConfig.displayDomain}/assets/generated/founder-photo.dim_800x800.png`,
       isAvailable: isFounderPhotoAvailable,
       isChecking: isCheckingFounderPhoto,
-      description: 'Founder portrait image (900×1200, 3:4 aspect ratio)',
+      description: 'Founder portrait image (800×800, square aspect ratio)',
+    },
+    {
+      name: 'hero-banner.dim_1600x900.png',
+      path: '/assets/generated/hero-banner.dim_1600x900.png',
+      url: `https://${siteConfig.displayDomain}/assets/generated/hero-banner.dim_1600x900.png`,
+      isAvailable: isHeroBannerAvailable,
+      isChecking: isCheckingHeroBanner,
+      description: 'Hero banner image (1600×900)',
     },
   ];
 
@@ -98,16 +108,17 @@ export default function ContactPage() {
                         )}
                       </div>
                       <p className="text-sm text-muted-foreground">{asset.description}</p>
-                      <a
-                        href={asset.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-sm text-primary hover:underline inline-flex items-center gap-1"
-                      >
-                        {asset.url}
-                        <ExternalLink className="h-3 w-3" />
-                      </a>
+                      <code className="text-xs text-muted-foreground block mt-1">{asset.path}</code>
                     </div>
+                    <a
+                      href={asset.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ml-4 text-primary hover:text-primary/80 transition-colors"
+                      title={`Open ${asset.name} in new tab`}
+                    >
+                      <ExternalLink className="h-4 w-4" />
+                    </a>
                   </div>
                 ))}
               </CardContent>
@@ -120,24 +131,24 @@ export default function ContactPage() {
       <section className="py-20 md:py-28">
         <div className="container">
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-            {/* Contact Info */}
+            {/* Contact Information */}
             <div className="space-y-8">
               <div className="space-y-4">
                 <h2 className="font-display text-3xl md:text-4xl">Get in Touch</h2>
                 <p className="text-lg text-muted-foreground">
-                  We're here to answer your questions and discuss how we can help your business succeed online.
+                  Have a question or ready to start your digital marketing journey? We're here to help.
                 </p>
               </div>
 
               <div className="space-y-6">
-                <Card className="border-2 border-border/80 hover:border-primary/30 hover:shadow-lg transition-all duration-300">
+                <Card className="border-2 border-border/80 hover:border-primary/30 transition-colors">
                   <CardHeader>
-                    <div className="flex items-start space-x-4">
-                      <div className="mt-1 h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0 shadow-md">
+                    <div className="flex items-start gap-4">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
                         <MapPin className="h-5 w-5 text-primary" />
                       </div>
-                      <div>
-                        <CardTitle className="text-lg">Visit Us</CardTitle>
+                      <div className="flex-1">
+                        <CardTitle className="text-lg">Location</CardTitle>
                         <CardDescription className="mt-2">
                           {siteConfig.address}
                         </CardDescription>
@@ -146,14 +157,14 @@ export default function ContactPage() {
                   </CardHeader>
                 </Card>
 
-                <Card className="border-2 border-border/80 hover:border-primary/30 hover:shadow-lg transition-all duration-300">
+                <Card className="border-2 border-border/80 hover:border-primary/30 transition-colors">
                   <CardHeader>
-                    <div className="flex items-start space-x-4">
-                      <div className="mt-1 h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0 shadow-md">
+                    <div className="flex items-start gap-4">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
                         <Phone className="h-5 w-5 text-primary" />
                       </div>
-                      <div>
-                        <CardTitle className="text-lg">Call Us</CardTitle>
+                      <div className="flex-1">
+                        <CardTitle className="text-lg">Phone</CardTitle>
                         <CardDescription className="mt-2">
                           <a href={`tel:${siteConfig.phone}`} className="hover:text-primary transition-colors">
                             {siteConfig.phone}
@@ -164,18 +175,18 @@ export default function ContactPage() {
                   </CardHeader>
                 </Card>
 
-                <Card className="border-2 border-border/80 hover:border-primary/30 hover:shadow-lg transition-all duration-300">
+                <Card className="border-2 border-border/80 hover:border-primary/30 transition-colors">
                   <CardHeader>
-                    <div className="flex items-start space-x-4">
-                      <div className="mt-1 h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0 shadow-md">
+                    <div className="flex items-start gap-4">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
                         <Mail className="h-5 w-5 text-primary" />
                       </div>
-                      <div>
-                        <CardTitle className="text-lg">Business Hours</CardTitle>
+                      <div className="flex-1">
+                        <CardTitle className="text-lg">Email</CardTitle>
                         <CardDescription className="mt-2">
-                          Monday - Friday: 9:00 AM - 6:00 PM<br />
-                          Saturday: 10:00 AM - 4:00 PM<br />
-                          Sunday: Closed
+                          <a href="mailto:contact@jpdigitalmarketing.com" className="hover:text-primary transition-colors">
+                            contact@jpdigitalmarketing.com
+                          </a>
                         </CardDescription>
                       </div>
                     </div>
@@ -203,20 +214,18 @@ export default function ContactPage() {
       </section>
 
       {/* Map Placeholder */}
-      <section className="py-20 md:py-28">
+      <section className="py-20 md:py-28 bg-muted/30">
         <div className="container">
-          <div className="max-w-4xl mx-auto">
-            <Card className="overflow-hidden border-2 border-border/80 shadow-lg">
-              <div className="aspect-video bg-muted flex items-center justify-center">
-                <div className="text-center space-y-2">
-                  <MapPin className="h-12 w-12 text-muted-foreground mx-auto" />
-                  <p className="text-muted-foreground">
-                    {siteConfig.address}
-                  </p>
-                </div>
+          <Card className="border-2 border-border/80 overflow-hidden">
+            <div className="aspect-[21/9] bg-muted flex items-center justify-center">
+              <div className="text-center space-y-2">
+                <MapPin className="h-12 w-12 text-muted-foreground/50 mx-auto" />
+                <p className="text-muted-foreground">
+                  Serving clients in Ropar, Punjab and beyond
+                </p>
               </div>
-            </Card>
-          </div>
+            </div>
+          </Card>
         </div>
       </section>
     </>

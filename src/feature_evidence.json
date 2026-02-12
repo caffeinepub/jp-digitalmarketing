@@ -2,10 +2,28 @@
   "kind": "feature_evidence_report",
   "features": [
     {
-      "featureId": "feature-update-the-about-page-founder-profile-section-frontend-src-pages-aboutpage-tsx-to-display-one-of-the-uploaded-images-as-the-founder-portrait-and-add-a-short-descriptive-caption-directly-beneath-the-image-user-facing-text-must-be-in-english",
-      "featureTitle": "Update the About page founder profile section (`frontend/src/pages/AboutPage.tsx`) to display one of the uploaded images as the founder portrait and add a short descriptive caption directly beneath the image (user-facing text must be in English).",
+      "featureId": "feature-remove-the-girl-s-photo-from-the-home-page-hero-section-so-it-is-no-longer-rendered-on-the-homepage",
+      "featureTitle": "Remove the girl’s photo from the Home page hero section so it is no longer rendered on the homepage.",
       "files": [
-        "frontend/src/pages/AboutPage.tsx"
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-stop-using-the-removed-photo-as-the-home-page-social-preview-open-graph-twitter-image-by-updating-the-home-page-seo-configuration-so-it-does-not-set-ogimage-to-assets-generated-dsc002841-removebg-preview-7-png",
+      "featureTitle": "Stop using the removed photo as the Home page social preview (Open Graph/Twitter) image by updating the Home page SEO configuration so it does not set ogImage to \"/assets/generated/DSC002841-removebg-preview-7.png\".",
+      "files": [
+        "frontend/src/pages/HomePage.tsx"
       ],
       "components": [
         "core-infrastructure@1.0.2",

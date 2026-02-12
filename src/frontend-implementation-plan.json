@@ -1,42 +1,36 @@
 {
   "kind": "implementation_plan",
   "version": "1.0",
-  "title": "Add uploaded founder photos as static assets and display on About page",
+  "title": "Remove hero photo from Home page and stop using it for social previews",
   "requirements": [
     {
       "id": "REQ-1",
-      "summary": "Add the two uploaded founder images as publicly served static assets under frontend/public/assets/generated/",
+      "summary": "Remove the girl's hero image from the Home page and rebalance the hero layout for responsive display.",
       "acceptanceCriteria": [
-        "Both images exist in `frontend/public/assets/generated/` with the exact filenames: `DSC002841-removebg-preview-3.png` and `DSC002841-removebg-preview-4.png`.",
-        "Visiting `/assets/generated/DSC002841-removebg-preview-3.png` returns the image (HTTP 200) in a deployed build.",
-        "Visiting `/assets/generated/DSC002841-removebg-preview-4.png` returns the image (HTTP 200) in a deployed build."
+        "The Home page no longer renders the image at src \"/assets/generated/DSC002841-removebg-preview-7.png\" in the hero section.",
+        "The hero section layout remains responsive and visually balanced on mobile and desktop after removing the image (no awkward empty right column or broken spacing).",
+        "No remaining hero-section alt text or visible content references the removed photo."
       ],
       "file_operations": [
         {
-          "path": "frontend/public/assets/generated/DSC002841-removebg-preview-3.png",
-          "operation": "create",
-          "description": "Add the uploaded image file to the public static assets folder so it is served at `/assets/generated/DSC002841-removebg-preview-3.png`."
-        },
-        {
-          "path": "frontend/public/assets/generated/DSC002841-removebg-preview-4.png",
-          "operation": "create",
-          "description": "Add the uploaded image file to the public static assets folder so it is served at `/assets/generated/DSC002841-removebg-preview-4.png`."
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Remove the hero <img> that references \"/assets/generated/DSC002841-removebg-preview-7.png\" and delete any associated alt text/content. Update the hero section layout classes/structure so it no longer relies on a two-column grid with an empty image column (keep spacing and alignment balanced across breakpoints)."
         }
       ]
     },
     {
       "id": "REQ-2",
-      "summary": "Update the About page founder profile to show an uploaded portrait image with an English caption beneath it while preserving the 3:4 container behavior",
+      "summary": "Update Home page SEO so it no longer sets the removed photo as the Open Graph/Twitter image.",
       "acceptanceCriteria": [
-        "The founder portrait rendered on `/about` uses one of the uploaded images from `/assets/generated/DSC002841-removebg-preview-3.png` or `/assets/generated/DSC002841-removebg-preview-4.png`.",
-        "A visible caption/description in English is displayed directly beneath the founder image on the About page.",
-        "The image remains constrained to the existing 3:4 portrait container and does not overflow or distort the layout on mobile and desktop."
+        "HomePage does not pass ogImage=\"/assets/generated/DSC002841-removebg-preview-7.png\" to the Seo component anymore.",
+        "The Home page continues to set title/description/keywords as before, with no site-wide SEO behavior changes beyond the Home page ogImage value."
       ],
       "file_operations": [
         {
-          "path": "frontend/src/pages/AboutPage.tsx",
+          "path": "frontend/src/pages/HomePage.tsx",
           "operation": "modify",
-          "description": "In the Founder Profile section, change the founder portrait <img> source to use `/assets/generated/DSC002841-removebg-preview-3.png` (or `...-4.png`) and add a short English caption directly beneath the image; keep the existing aspect-[3/4] container and sizing classes so the image does not overflow or distort. (Do not modify any files under `frontend/src/components/ui`.)"
+          "description": "Update the <Seo /> usage on HomePage to stop passing ogImage=\"/assets/generated/DSC002841-removebg-preview-7.png\" (omit the prop so Seo falls back to its existing default), while keeping title/description/keywords unchanged."
         }
       ]
     }

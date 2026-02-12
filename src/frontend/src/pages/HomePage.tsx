@@ -41,17 +41,18 @@ export default function HomePage() {
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-b from-background to-muted/30 py-20 md:py-28 lg:py-36">
         <div className="container">
-          <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-center">
-            <div className="space-y-8 animate-fade-in">
+          <div className="max-w-4xl mx-auto animate-fade-in">
+            {/* Hero Content */}
+            <div className="space-y-8 text-center">
               <div className="space-y-4">
                 <h1 className="font-display">
                   Transform Your Business with Strategic Digital Marketing
                 </h1>
-                <p className="text-lg md:text-xl text-muted-foreground max-w-2xl">
+                <p className="text-lg md:text-xl text-muted-foreground">
                   Partner with Jp Digitalmarketing to unlock your brand's full potential. We deliver data-driven strategies that generate real, measurable results for businesses ready to grow.
                 </p>
               </div>
-              <div className="flex flex-col sm:flex-row gap-4">
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button asChild size="lg" className="shadow-glow-sm hover:shadow-glow-md transition-shadow">
                   <Link to="/contact">
                     Get Started <ArrowRight className="ml-2 h-4 w-4" />
@@ -61,13 +62,6 @@ export default function HomePage() {
                   <Link to="/services">Explore Services</Link>
                 </Button>
               </div>
-            </div>
-            <div className="relative">
-              <img
-                src="/assets/generated/hero-banner.dim_1600x900.png"
-                alt="Digital marketing strategy visualization showing growth charts and social media engagement metrics"
-                className="rounded-lg shadow-2xl border border-border/50 img-smooth hover:shadow-[0_20px_50px_rgba(0,0,0,0.15)] transition-shadow duration-300"
-              />
             </div>
           </div>
         </div>
@@ -191,4 +185,3 @@ export default function HomePage() {
     </>
   );
 }
-

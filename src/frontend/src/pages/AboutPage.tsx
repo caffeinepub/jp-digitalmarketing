@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Link } from '@tanstack/react-router';
 import { Target, Heart, Lightbulb, TrendingUp, ArrowRight } from 'lucide-react';
 import Seo from '../components/Seo';
+import FounderPhoto from '../components/FounderPhoto';
 
 export default function AboutPage() {
   const values = [
@@ -105,30 +106,24 @@ export default function AboutPage() {
       {/* Founder Profile */}
       <section className="py-20 md:py-28 bg-muted/30">
         <div className="container">
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-5xl mx-auto">
             <Card className="border-2 border-border/80 shadow-xl">
               <CardHeader className="text-center pb-6">
                 <CardTitle className="text-3xl font-display">Meet Our Founder</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="grid gap-8 md:grid-cols-[300px_1fr] items-start">
+                <div className="grid gap-8 md:grid-cols-[300px_1fr] lg:grid-cols-[350px_1fr] items-start">
                   {/* Founder Photo */}
                   <div className="mx-auto md:mx-0">
-                    <div className="relative w-full max-w-[300px] aspect-[3/4] overflow-hidden rounded-xl shadow-2xl border-2 border-border/60 bg-gradient-to-br from-muted/50 to-muted/20">
-                      <img
-                        src="/assets/generated/DSC002841-removebg-preview-3.png"
-                        alt="Jigyasa Panwar, Founder of Jp Digitalmarketing"
-                        className="w-full h-full object-contain object-center img-smooth"
-                      />
-                    </div>
-                    <p className="text-sm text-center text-muted-foreground mt-3 italic">
-                      Jigyasa Panwar – Founder & Digital Marketing Strategist
-                    </p>
+                    <FounderPhoto 
+                      className="w-full max-w-[300px] md:max-w-none aspect-square rounded-lg shadow-lg border-2 border-border/50 object-cover"
+                      alt="Jigyasa Panwar - Founder & Digital Marketing Strategist at Jp Digitalmarketing"
+                    />
                   </div>
-
+                  
                   {/* Founder Bio */}
                   <div className="space-y-6">
-                    <div className="text-center md:text-left space-y-2">
+                    <div className="space-y-2">
                       <h3 className="text-2xl font-semibold">Jigyasa Panwar</h3>
                       <p className="text-muted-foreground">Founder & Digital Marketing Strategist</p>
                     </div>
